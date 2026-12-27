@@ -1,0 +1,112 @@
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+.paper {
+  display: none;
+}
+@media print {
+  #notebook .workspace,
+  .hero,
+  #warning,
+  #editor,
+  #guide,
+  #preview,
+  #confirm-action {
+    display: none !important;
+  }
+  main.wrap {
+    padding: 0;
+  }
+  .sheet-essential,
+  .simple .sheet-complete {
+    display: none;
+  }
+  .simple .sheet-essential {
+    display: block;
+    break-after: auto;
+  }
+  .sheet-essential section {
+    padding-block: 6mm;
+    font-size: 11pt;
+  }
+  .sheet-essential section:before {
+    top: 6.5mm;
+  }
+  .sheet-essential h3 {
+    margin-top: 7mm;
+  }
+  .sheet-essential > p {
+    font-size: 10pt;
+  }
+  .blank-line {
+    height: 10mm;
+    border-bottom: 1px solid #d5ccbd;
+  }
+  .paper {
+    display: block;
+    color: #182a42;
+    print-color-adjust: exact;
+  }
+  .sheet {
+    break-after: page;
+  }
+  .sheet:last-child {
+    break-after: auto;
+  }
+  .sheet header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7a5528;
+    font-weight: 650;
+    border-bottom: 0.3mm solid #b99869;
+    padding-bottom: 2.5mm;
+    margin-bottom: 3mm;
+  }
+  .sheet h2 {
+    font-size: 22pt;
+    margin-bottom: 1mm;
+  }
+  .sheet h3 {
+    margin: 4mm 0 1mm;
+    color: #855e2d;
+    font-size: 12pt;
+  }
+  .sheet > p {
+    margin-bottom: 3mm;
+    font-size: 9pt;
+    color: #48525e;
+  }
+  .sheet section {
+    position: relative;
+    padding: 2.9mm 0 2.9mm 8mm;
+    border-top: 0.2mm solid #ddd7ce;
+    break-inside: avoid;
+    font-size: 9.2pt;
+    line-height: 1.32;
+  }
+  .sheet section:before {
+    content: '';
+    position: absolute;
+    top: 3.3mm;
+    left: 0;
+    width: 3.8mm;
+    height: 3.8mm;
+    border: 0.32mm solid #a68a62;
+    border-radius: 0.6mm;
+  }
+  .sheet strong {
+    font-size: 10.4pt;
+  }
+  .sheet section div {
+    color: #755123;
+    font-weight: 520;
+    margin: 0.65mm 0;
+  }
+  .sheet section p {
+    color: #303b46;
+  }
+}

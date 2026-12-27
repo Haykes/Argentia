@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122235">
+  <meta name="description" content="Le carnet de captures de Silver Palace. Garde tes captures et compose ton bilan de progression sur cet appareil.">
+  <title>Argentia · Carnet de captures — Silver Palace</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/crest.svg">
+  <link rel="preload" href="./assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/app.css">
+  <link rel="stylesheet" href="./assets/import.css">
+  <link rel="stylesheet" href="./assets/home.css">
+  <link rel="stylesheet" href="./assets/paper.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <button class="skip" type="button">Aller au contenu</button>
+  <header class="masthead">
+    <div class="wrap top">
+      <a class="brand" href="#accueil"><img src="./assets/crest.svg" alt="" width="42" height="42">Argentia</a>
+      <nav aria-label="Navigation principale">
+        <a href="#accueil" aria-current="page">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#compass"/></svg>
+Accueil</a>
+        <a href="#carnet">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#book-open"/></svg>
+Carnet</a>
+        <a href="#bilan">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chart-column"/></svg>
+Mon bilan</a>
+        <a href="#sauvegardes">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#archive"/></svg>
+Sauvegardes</a>
+      </nav>
+      <div class="top-tools">
+        <button id="motion" type="button" aria-label="Animations" aria-pressed="false" title="Animations">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#sparkles"/></svg>
+</button>
+        <button id="help" aria-label="Mode d’emploi" class="help">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#circle-help"/></svg>
+<span>Mode d’emploi</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <noscript>Active JavaScript pour compléter les fiches et enregistrer les captures sur cet appareil.</noscript>
+    <div id="warning" class="notice" role="alert" hidden></div>
+    <section id="notebook" class="landing simple" aria-labelledby="heading">
+      <div class="hero">
+        <div class="stardust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="hero-copy">
+            <div class="eyebrow"><span aria-hidden="true"></span>Silver Palace<span aria-hidden="true"></span></div>
+
+          <h1 id="heading">Carnet d’enquête</h1>
+          <p id="hero-text">Rassemble tes captures et suis ta progression dans Silver Palace, sans rien saisir.</p>
+          <div class="hero-actions">
+            <button type="button" class="primary" id="import-photos" disabled>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#image-plus"/></svg>
+<span>Importer<span class="label-tail"> mes captures</span></span></button>
+            <a id="quick-guide" href="#carnet">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#book-open"/></svg>
+<span>Guide en 3 captures</span></a>
+            <button type="button" class="print-list" id="print-list" hidden>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#printer"/></svg>
+Imprimer la liste</button>
+          </div>
+          <input type="file" id="batch-input" hidden multiple accept="image/png,image/jpeg,image/webp">
+        </div>
+      </div>
+      <div class="paper">
+  <article class="sheet-essential sheet">
+    <header><span>Argentia &nbsp; / &nbsp; Silver Palace</span><span>1 / 1</span></header>
+    <h2>Trois captures pour commencer</h2>
+    <p>Une image par écran suffit. Masque ton identifiant et tes messages privés.</p>
+    <section><strong>Réputation et crise</strong><div>Échap → Rang de réputation</div><p>Cadre le niveau, la barre d’EXP et la crise active.</p></section>
+    <section><strong>Équipe active</strong><div>T → Partenaires</div><p>Affiche ton équipe actuelle avec les niveaux de ses membres.</p></section>
+    <section><strong>Agenda du jour</strong><div>F2 → Agenda → Exploration de la ville</div><p>Montre les Traces et les coffres. Garde la vitalité dans le cadre si elle est visible.</p></section>
+    <h3>Pour réunir tes images</h3>
+    <p>Dans Argentia, sélectionne « Importer mes captures ». Tu peux sélectionner les trois fichiers en une seule fois. Retrouve-les ensuite dans « Mon bilan ».</p>
+    <p>Tu n’as aucun champ à remplir. Les images restent dans ton navigateur. La sauvegarde permet de les transférer vers un autre appareil.</p>
+    <h3>Notes personnelles</h3>
+    <div class="blank-line"></div><div class="blank-line"></div><div class="blank-line"></div><div class="blank-line"></div><div class="blank-line"></div>  </article>
+  <div class="sheet-complete">
+        <article class="sheet">
+      <header><span>Argentia &nbsp; / &nbsp; Silver Palace</span><span>1 / 4</span></header>
+      <h2>Compte et Inventaire</h2>
+      <p>Masque tes identifiants. Coche chaque fiche après avoir capturé toutes les pages utiles.</p>
+              <h3>Compte</h3>                  <section><strong>Version et serveur</strong><div>Écran de titre → Choix du serveur</div><p>Cadre uniquement le nom du serveur et la version du jeu. Masque ton pseudo, ton identifiant de joueur (UID) et toute adresse e-mail.</p></section>
+                  <section><strong>Réputation et niveau de crise</strong><div>Échap → Barre supérieure → Rang de réputation → Vestigia</div><p>Montre le rang, les deux nombres de la jauge d’EXP et la crise active. Ajoute le détail du prochain palier si nécessaire.</p></section>
+                  <section><strong>Vitalité et prochaine recharge</strong><div>F2 → Agenda → Compteur de vitalité</div><p>Ouvre le détail de la vitalité et cadre le compteur, son plafond et le temps avant le prochain point.</p></section>
+                  <section><strong>Courrier de récompenses</strong><div>I → Courrier → Liste des messages</div><p>Isole les lignes de récompenses du jeu avec les dates d’expiration et les icônes de pièces jointes. Exclus les messages privés.</p></section>
+                      <h3>Inventaire</h3>                  <section><strong>Monnaies et réserves d’EXP</strong><div>B → Sac → Ressources et consommables</div><p>Cadre les monnaies en haut du sac, puis chaque page de ressources et de consommables avec les quantités et les raretés.</p></section>
+                  <section><strong>Matériaux et recettes</strong><div>B → Sac → Matériaux, puis Échap → Fabrication → Conversion de matériaux</div><p>Capture chaque catégorie du sac, puis les recettes utiles avec les ingrédients possédés, les quantités requises et les coûts de conversion.</p></section>
+                  <section><strong>Caisses, sélecteurs et cadeaux</strong><div>B → Sac → Caisses et objets de choix</div><p>Pour chaque type de caisse, cadre son nom, sa quantité, sa description et la liste des choix si elle est visible avant ouverture.</p></section>
+                  <section><strong>Équipement en réserve</strong><div>B → Sac ou collection d’équipement → Mobiles, Outils et Épiphanies</div><p>Parcours chaque catégorie et garde les portraits des porteurs visibles. Ajoute les détails de chaque exemplaire disponible en réserve.</p></section>
+                  </article>
+      <article class="sheet">
+      <header><span>Argentia &nbsp; / &nbsp; Silver Palace</span><span>2 / 4</span></header>
+      <h2>Activités</h2>
+      <p>Masque tes identifiants. Coche chaque fiche après avoir capturé toutes les pages utiles.</p>
+                                <section><strong>Exploration de la ville</strong><div>F2 → Agenda → Exploration de la ville</div><p>Garde la jauge de Traces, les coffres et le temps restant dans le cadre. Fais défiler les tâches pour montrer chaque ligne.</p></section>
+                  <section><strong>Plan par étapes</strong><div>K → Plan par étapes → Phase en cours</div><p>Montre le numéro de phase, le total des objectifs et les compteurs de chaque ligne incomplète.</p></section>
+                  <section><strong>Événements et connexions</strong><div>F1 → Événements de la ville → Calendriers et événements actifs</div><p>Capture chaque page des calendriers et chaque événement actif avec son nom, son échéance et les récompenses déjà obtenues.</p></section>
+                  <section><strong>Passe et récompenses de saison</strong><div>L → Mandat de recherche de la vérité → Progression et registres</div><p>Cadre le niveau, la jauge d’EXP et les voies du passe, puis chaque registre avec ses missions et son échéance.</p></section>
+                  <section><strong>Matériaux et coût des épreuves</strong><div>F2 → Agenda → Épreuves de détective → Aperçu des récompenses</div><p>Pour chaque épreuve accessible, sélectionne la difficulté visée et cadre son nom, le coût en vitalité et le détail des récompenses.</p></section>
+                  <section><strong>Comptes rendus d’enquête</strong><div>F2 → Agenda → Épreuves de détective → Comptes rendus d’enquête</div><p>Pour chaque boss, cadre le compteur hebdomadaire, la difficulté sélectionnée, le coût et les matériaux proposés.</p></section>
+                  <section><strong>Hôtel Hilbert</strong><div>Hôtel Hilbert → Accueil → Ailes et récompenses</div><p>Montre la jauge de mérites et les récompenses, puis capture chaque aile avec ses difficultés terminées ou ouvertes.</p></section>
+                  <section><strong>Expérience de pensée · projets</strong><div>Expérience de pensée → Projet en cours → Salles</div><p>Cadre les étoiles de chaque salle. Pour la première salle incomplète, ajoute les conditions, les ennemis et la formation de chaque côté.</p></section>
+                  <section><strong>Expérience de pensée · cycle</strong><div>Expérience de pensée → Cycle en cours</div><p>Montre le total d’étoiles et l’échéance du cycle, puis les effets et les contraintes de chaque groupe pour la première hypothèse incomplète.</p></section>
+                  <section><strong>Avis de recherche</strong><div>Comité des commissions civiques → Avis de recherche ou registre des primes</div><p>Cadre la liste des avis et leur statut, puis le détail de chaque prime en cours avec la cible, le rang et le délai.</p></section>
+                  </article>
+      <article class="sheet">
+      <header><span>Argentia &nbsp; / &nbsp; Silver Palace</span><span>3 / 4</span></header>
+      <h2>Partenaires</h2>
+      <p>Masque tes identifiants. Coche chaque fiche après avoir capturé toutes les pages utiles.</p>
+                                <section><strong>Équipe et collection complète</strong><div>T → Partenaires, puis C → Personnages</div><p>Montre chaque formation enregistrée, puis fais défiler la collection en gardant visibles les portraits, les noms et les niveaux.</p></section>
+                  <section><strong>Niveau et statistiques</strong><div>C → Personnages → Fiche du personnage → Niveau et statistiques</div><p>Pour chaque partenaire, capture sa fiche de niveau, les statistiques détaillées et le coût de la prochaine percée. Garde son nom visible.</p></section>
+                  <section><strong>Méthodes et passifs</strong><div>C → Personnages → Méthodes → Détail des nœuds</div><p>Pour chaque partenaire, montre l’arbre des Méthodes puis chaque nœud avec son nom, son niveau et le coût de la prochaine amélioration.</p></section>
+                  <section><strong>Psyché et effets conditionnels</strong><div>C → Personnages → Psyché</div><p>Pour chaque partenaire, cadre la Psyché complète, le dernier rang activé et le détail du prochain trait.</p></section>
+                  <section><strong>Mobile équipé</strong><div>C → Personnages → Mobile → Carte équipée</div><p>Pour chaque partenaire, cadre la carte portée avec son titre, son niveau et son harmonisation. Ajoute le passif et le coût de la prochaine élévation.</p></section>
+                  <section><strong>Outils par emplacement</strong><div>C → Personnages → Équipement → Outils</div><p>Pour chaque partenaire, montre les emplacements et les bonus d’ensemble, puis la fiche de chaque pièce avec toutes ses statistiques.</p></section>
+                  <section><strong>Épiphanie et addendas</strong><div>C → Personnages → Épiphanie → Perfection et Addenda</div><p>Pour chaque partenaire, capture l’Épiphanie équipée avec son effet, puis les onglets Perfection et Addenda avec les niveaux et les coûts.</p></section>
+                  <section><strong>Réacteur et catalyseurs</strong><div>C → Personnages → Réacteur → Catalyseurs</div><p>Pour chaque partenaire équipé, cadre le réacteur, sa puissance utilisée et ses emplacements. Ajoute les effets et les recettes des catalyseurs.</p></section>
+                  </article>
+      <article class="sheet">
+      <header><span>Argentia &nbsp; / &nbsp; Silver Palace</span><span>4 / 4</span></header>
+      <h2>Monde et Révélations</h2>
+      <p>Masque tes identifiants. Coche chaque fiche après avoir capturé toutes les pages utiles.</p>
+              <h3>Monde</h3>                  <section><strong>Quêtes et gains de réputation</strong><div>J → Missions → Détails des quêtes</div><p>Montre les quêtes de chaque catégorie et leur statut. Pour les missions restantes, cadre l’objectif, les conditions d’accès et les récompenses.</p></section>
+                  <section><strong>Carte et exploration par quartier</strong><div>M → Carte → Quartier → Progression d’exploration</div><p>Pour chaque quartier accessible, capture son nom, le pourcentage d’exploration, les paliers et la liste complète des compteurs.</p></section>
+                  <section><strong>Affaires urbaines et loisirs</strong><div>Échap → Affaires urbaines → Popularité, propriétés et loisirs</div><p>Montre la popularité et le temps libre, puis les revenus de chaque propriété et les paliers des activités de loisir.</p></section>
+                  <section><strong>Confiance, collections et hauts faits</strong><div>Menu → Connaissances, puis Collections et Hauts faits</div><p>Capture la confiance et les cadeaux de chaque partenaire, puis les collections et les hauts faits par catégorie avec leurs compteurs.</p></section>
+                      <h3>Révélations</h3>                  <section><strong>Personnage limité</strong><div>F3 → Révélation → Répertoire limité → Détails et historique</div><p>Cadre la vedette, la fin de la bannière, les balles et la garantie. Ajoute les pages d’historique jusqu’au dernier personnage vedette obtenu.</p></section>
+                  <section><strong>Mobile limité</strong><div>F3 → Révélation → Monologue limité → Détails et historique</div><p>Cadre le Mobile limité, l’échéance, les balles de déduction et le compteur. Ajoute l’historique jusqu’au dernier Mobile limité obtenu.</p></section>
+                  <section><strong>Bannières permanentes et débutant</strong><div>F3 → Révélation → Débutant, Répertoire standard et Monologue standard</div><p>Pour chaque bannière disponible, montre son nom, ses balles et ses compteurs. Ajoute les pages de chaque historique jusqu’au dernier 5★.</p></section>
+                  <section><strong>Boutique et soldes échangeables</strong><div>F5 → Boutique → Échanges et offres</div><p>Cadre les soldes, les limites et le renouvellement de chaque onglet d’échange. Exclus toute information de facturation ou de paiement.</p></section>
+                  </article>
+    </div>
+</div>
+      <p class="notice" id="import-report" role="status" hidden></p>
+<section class="panel inbox" id="inbox" data-count="0" aria-labelledby="inbox-title" hidden>
+  <div class="heading-row">
+    <h2 id="inbox-title">Mes captures <span class="fraction"></span></h2>
+    <div class="actions">
+      <button type="button" class="secondary" id="organize" aria-expanded="false" aria-controls="sorting">Classer ou retirer</button>
+      <a class="primary" href="#bilan">Voir mon bilan   <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#arrow-right"/></svg>
+</a>
+    </div>
+  </div>
+  <p class="helper">Ces images figurent déjà dans ton bilan. Tu peux les regrouper par fiche si tu le souhaites.</p>
+  <div id="sorting" hidden>
+    <label><input type="checkbox" id="check-all"> Tout sélectionner</label>
+    <select id="target-screen" aria-label="Fiche de destination">
+      <option value="">Choisir une fiche</option>
+              <optgroup label="Compte">
+          <option value="session">Version et serveur</option><option value="reputation">Réputation et niveau de crise</option><option value="vitalite">Vitalité et prochaine recharge</option><option value="courrier">Courrier de récompenses</option>        </optgroup>
+              <optgroup label="Activités">
+          <option value="traces">Exploration de la ville</option><option value="plan">Plan par étapes</option><option value="evenements">Événements et connexions</option><option value="mandat">Passe et récompenses de saison</option><option value="epreuves">Matériaux et coût des épreuves</option><option value="boss">Comptes rendus d’enquête</option><option value="hilbert">Hôtel Hilbert</option><option value="projets">Expérience de pensée · projets</option><option value="cycle">Expérience de pensée · cycle</option><option value="primes">Avis de recherche</option>        </optgroup>
+              <optgroup label="Partenaires">
+          <option value="groupes">Équipe et collection complète</option><option value="niveaux">Niveau et statistiques</option><option value="methodes">Méthodes et passifs</option><option value="psyche">Psyché et effets conditionnels</option><option value="mobile">Mobile équipé</option><option value="outils">Outils par emplacement</option><option value="epiphanies">Épiphanie et addendas</option><option value="reacteur">Réacteur et catalyseurs</option>        </optgroup>
+              <optgroup label="Inventaire">
+          <option value="reserves">Monnaies et réserves d’EXP</option><option value="materiaux">Matériaux et recettes</option><option value="boites">Caisses, sélecteurs et cadeaux</option><option value="stockgear">Équipement en réserve</option>        </optgroup>
+              <optgroup label="Monde">
+          <option value="quetes">Quêtes et gains de réputation</option><option value="quartiers">Carte et exploration par quartier</option><option value="ville">Affaires urbaines et loisirs</option><option value="collection">Confiance, collections et hauts faits</option>        </optgroup>
+              <optgroup label="Révélations">
+          <option value="limite">Personnage limité</option><option value="monologue">Mobile limité</option><option value="standard">Bannières permanentes et débutant</option><option value="boutique">Boutique et soldes échangeables</option>        </optgroup>
+          </select>
+    <button class="primary" type="button" id="move" disabled>Classer</button>
+    <button class="secondary danger" type="button" id="remove-photos" disabled>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#trash-2"/></svg>
+Retirer</button>
+  </div>
+  <div id="inbox-grid" class="thumbnails"></div>
+  <button id="show-all" type="button" class="text-action" hidden></button>
+</section>
+<dialog id="batch-progress" class="small-modal" aria-labelledby="batch-title">
+  <h2 id="batch-title">Import des captures</h2>
+  <p role="status" id="batch-count"></p>
+  <progress id="batch-bar" value="0" max="1" aria-label="Images vérifiées"></progress>
+  <p>Les copies volumineuses sont allégées sur cet appareil. Tes fichiers d’origine restent intacts.</p>
+  <div class="actions"><button type="button" class="secondary" id="cancel-batch" data-close>Annuler</button></div>
+</dialog>
+      <div id="home" data-route="accueil">
+  <svg width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="art-gold" x2=".62" y2="1">
+      <stop stop-color="#fff5be"/><stop offset=".18" stop-color="#db9b42"/>
+      <stop offset=".38" stop-color="#ffe8a0"/><stop offset=".57" stop-color="#b16a29"/>
+      <stop offset=".78" stop-color="#faca6e"/><stop offset="1" stop-color="#83441d"/>
+    </linearGradient>
+    <linearGradient id="art-brass">
+      <stop stop-color="#6f3a20"/><stop offset=".12" stop-color="#db9641"/>
+      <stop offset=".29" stop-color="#ffecaa"/><stop offset=".49" stop-color="#cd832d"/>
+      <stop offset=".72" stop-color="#7f441e"/><stop offset=".88" stop-color="#f5bd59"/>
+      <stop offset="1" stop-color="#733718"/>
+    </linearGradient>
+    <linearGradient id="art-light" x1="0" y1=".1" x2=".75" y2=".95">
+      <stop stop-color="#fffde1"/><stop offset=".58" stop-color="#ffd982"/>
+      <stop offset="1" stop-color="#b36720"/>
+    </linearGradient>
+    <radialGradient id="art-enamel" cx=".28" cy=".18" r=".92">
+      <stop stop-color="#60bbb4"/><stop offset=".32" stop-color="#1b727e"/>
+      <stop offset=".74" stop-color="#123f57"/><stop offset="1" stop-color="#0d203d"/>
+    </radialGradient>
+    <linearGradient id="art-lapis" x2=".35" y2="1">
+      <stop stop-color="#477996"/><stop offset=".45" stop-color="#294966"/>
+      <stop offset="1" stop-color="#101c37"/>
+    </linearGradient>
+    <linearGradient id="art-silk" x1=".15" y1=".15" x2=".9" y2=".95">
+      <stop stop-color="#69243a"/><stop offset=".34" stop-color="#a42f39"/>
+      <stop offset=".6" stop-color="#df5443"/><stop offset=".9" stop-color="#9a2631"/>
+    </linearGradient>
+    <linearGradient id="art-leather" x1=".07" y1=".02" x2=".3" y2="1">
+      <stop stop-color="#f5b268"/><stop offset=".27" stop-color="#ba642f"/>
+      <stop offset=".6" stop-color="#984625"/><stop offset="1" stop-color="#5a271f"/>
+    </linearGradient>
+    <linearGradient id="art-strap" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#a44729"/><stop offset=".5" stop-color="#67281f"/>
+      <stop offset="1" stop-color="#371d21"/>
+    </linearGradient>
+    <radialGradient id="art-dial" cx=".4" cy=".4" r=".61">
+      <stop stop-color="#fffeed"/><stop offset=".63" stop-color="#f8ebce"/>
+      <stop offset=".87" stop-color="#e6c690"/><stop offset="1" stop-color="#975c30"/>
+    </radialGradient>
+    <linearGradient id="art-quartz" x2=".55" y2="1">
+      <stop stop-color="#fff2fe"/><stop offset=".22" stop-color="#c5bfff"/>
+      <stop offset=".48" stop-color="#9764dc"/><stop offset=".77" stop-color="#4a3fa5"/>
+      <stop offset="1" stop-color="#202657"/>
+    </linearGradient>
+    <radialGradient id="art-shade">
+      <stop stop-color="#573d26" stop-opacity=".42"/><stop offset=".6" stop-color="#7f5940" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#9b713b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="art-halo">
+      <stop stop-color="#ffd886" stop-opacity=".9"/><stop offset="1" stop-color="#f3c469" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="art-hatch" width="3" height="3" patternTransform="rotate(32)" patternUnits="userSpaceOnUse">
+      <path d="M.6 0v3" stroke="#101c37" stroke-width=".75" opacity=".55"/>
+    </pattern>
+    <path id="art-spark" d="M0-12C1.5-2 2-1.6 8 0 2 1.3 1.5 2 0 12-1.3 2-2 1.2-8 0-2-1-1.3-2 0-12Z"/>
+    <path id="art-star" d="m0-5 1.4 3.2 3.5.4-2.6 2.5.7 3.5L0 2.8-3 4.6l.7-3.5-2.6-2.5 3.5-.4Z"/>
+    <g id="art-ribbon" stroke="#17263a">
+      <path d="M-21 1Q-23 27-48 54L-30 52-28 68Q-5 49-3 17Z" fill="url(#art-silk)" stroke-width="1.7"/>
+      <path d="M-16 13Q-25 46-37 52L-30 51-29 63Q-8 44-7 14Z" fill="#701e31"/>
+      <path d="M-16 7Q-18 29-42 54M-26 65Q-2 40-7 4" fill="none" stroke="#fdc976" stroke-width="2.3"/>
+      <path d="M-21 14Q-21 29-35 47L-27 42-19 24M-9 11Q-9 33-27 57" fill="#ec6851" stroke="none"/>
+      <path d="M-18 4Q-24 31-37 45L-21 36-8 49-4 14Z" fill="url(#art-hatch)" stroke="none"/>
+    </g>
+    <g id="art-ray">
+      <path d="M-12-17-10-29-4-36 0-47 4-36 10-29 12-17Z" fill="url(#art-gold)" stroke="#17263a" stroke-width="1.4"/>
+      <path d="M-9-24 0-44 9-24 0-28Z" fill="#ffefac"/>
+      <path d="M0-44V-28L9-24Z" fill="#995421"/>
+      <path d="M-4-29 0-38 4-29 0-33Z" fill="#163048"/>
+      <path d="m-11-25 1-7 1-1 2 3M11-25 10-32 9-33 7-30" fill="#ffd47f" stroke="#5d351e" stroke-width="1"/>
+    </g>
+    <g id="art-filigree">
+      <path d="M-3-31Q-10-32-17-45L-18-36-25-37Q-20-26-12-24Z" fill="url(#art-light)" stroke="#513e29"/>
+      <path d="M-16-41Q-16-34-8-30M-23-36Q-18-30-13-29" fill="none" stroke="#ae6729"/>
+    </g>
+    <g id="art-ticks" stroke="#382a26">
+      <path d="M0-34v5" stroke-width="2.5"/>
+      <path d="M0-34v2.5" transform="rotate(6)"/>
+      <path d="M0-34v2.5" transform="rotate(12)"/>
+      <path d="M0-34v2.5" transform="rotate(18)"/>
+      <path d="M0-34v2.5" transform="rotate(24)"/>
+      <path d="m0-27 1.4 2-1.4 2-1.4-2Z" fill="#b86628" stroke-width=".55"/>
+    </g>
+    <g id="art-quarter">
+      <use href="#art-ticks"/><use href="#art-ticks" transform="rotate(30)"/><use href="#art-ticks" transform="rotate(60)"/>
+    </g>
+    <g id="art-link" fill="none" stroke-width="3.9">
+      <rect x="-7" y="-3.3" width="14" height="6.6" rx="3.3" stroke="#252635"/>
+      <rect x="-7" y="-3.3" width="14" height="6.6" rx="3.3" stroke="url(#art-gold)" stroke-width="2.5"/>
+      <path d="M-5-3h9" stroke="#fff1bc" stroke-width="1"/>
+    </g>
+    <g id="art-corner">
+      <path d="M-26-37v-5l6-6h8q-8 0-8 6-5 0-6 5Z" fill="#f3be5e" stroke="#c77c29" stroke-width=".6"/>
+      <path d="m-24-36 1.5 4-1.5 3-1.6-3Z" fill="#fad787"/>
+    </g>
+    <g id="art-card">
+      <rect x="-30" y="-52" width="60" height="104" rx="5" fill="url(#art-brass)" stroke="#192637" stroke-width="1.6"/>
+      <rect x="-28" y="-50" width="56" height="100" rx="4" fill="currentColor" stroke="#fff1b1"/>
+      <path d="M-25 36V-40L-18-46H18L25-40V36L17 44H-17Z" fill="none" stroke="#f8c46b" stroke-width=".9"/>
+      <use href="#art-corner"/><use href="#art-corner" transform="scale(-1 1)"/>
+      <ellipse cy="-4" rx="22.4" ry="33.6" fill="url(#art-dial)" stroke="#674329" stroke-width="1.5"/>
+      <ellipse cy="-4" rx="24.6" ry="36.2" fill="none" stroke="#face7f"/>
+      <path d="M-19-20-8-14-13-29-4-18 0-36 4-16 13-27 8-11 20-20 13-8 22-4 14-1 19 9 10 5 0 24-13 9-22 8-15-2-22-9-15-10Z" fill="#bd7939" opacity=".37"/>
+      <path d="M0-47 3-43 0-38-3-43Z" fill="#fff5ba" stroke="#ca8436"/>
+      <path d="M-26 22Q-23 34 0 35T26 22L24 40 14 46H-14L-24 40Z" fill="#15243c"/>
+      <path d="M-27 27Q-20 36 0 34T27 27M-26 39Q-18 48 0 46T26 39" stroke="#f7be65" fill="none"/>
+    </g>
+    <g id="art-rank" fill="#ffdc86" stroke="#d38429" stroke-width=".6">
+      <use href="#art-star" transform="translate(-18 38) scale(.8)"/>
+      <use href="#art-star" transform="translate(-9 39) scale(.85)"/>
+      <use href="#art-star" transform="translate(0 40)"/>
+      <use href="#art-star" transform="translate(9 39) scale(.85)"/>
+      <use href="#art-star" transform="translate(18 38) scale(.8)"/>
+    </g>
+    <g id="art-buckle">
+      <path d="M-6-24Q-10-23-8-16L-6 34Q0 43 7 34L5-17Q5-21 9-23Z" stroke="#351c1d" stroke-width="1.4" fill="url(#art-strap)"/>
+      <path d="M-5-19-3 33M3-18 4 33" stroke="#db9754" stroke-width=".85" stroke-dasharray="2 2"/>
+      <path d="M-7 3 6 3 7 24 0 29-6 24Z" stroke="#382023" fill="url(#art-leather)"/>
+      <rect x="-7.7" y="-4.2" width="15" height="14" rx="2.4" stroke="#432623" stroke-width="5" fill="none"/>
+      <rect x="-7.7" y="-4.2" width="15" height="14" rx="2.4" stroke="url(#art-light)" stroke-width="3.3" fill="none"/>
+      <path d="M0 0V11M-8-4H6" stroke="#fff1b7" stroke-width="1.5"/>
+      <circle cy="17" r="1.4" fill="#361a1b"/><circle cy="22" r="1.4" fill="#361a1b"/>
+      <path d="M-7-15H5V-10H-7ZM-6 28H7V33H-6Z" fill="url(#art-brass)" stroke="#3b2322"/>
+    </g>
+    <path id="art-islands" d="M-10-36-16-31-13-25-19-22-16-17-22-15-21-9-13-9-9-12-6-7-3-10-4-14 3-10 5-6 0-5-7-6-16-5-23 4-22 11-16 16-6 15-3 23 0 32 6 30 8 22 14 14 12 9 17 4 10 5 4-5 9-3 15 3 18 2 20-2 17-6 24-2 27 6 30 3 30-4 34-7 37-3 38-7 34-18 26-28 14-35 6-34 2-31-4-33-10-28-9-24-13-22-13-28-6-34ZM-34-15-31-17-33-20-38-15-41-6-37 6-34 10-34 15-28 21-27 13-31 6-36 3-39-5ZM-26-22-29-17-25-15-22-18ZM13 20 11 26 14 24 16 19ZM23 11 31 16 35 14 30 11Z"/>
+  </defs>
+</svg>
+
+  <section aria-labelledby="explore-title">
+    <div class="explore-heading">
+      <h2 id="explore-title">Explorer le carnet</h2>
+      <span class="line" aria-hidden="true"></span>
+      <a href="#carnet?rubrique="><span>Voir les </span>34 fiches  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#arrow-right"/></svg>
+</a>
+    </div>
+    <div class="districts">
+              <a class="district" href="#carnet?rubrique=Compte" data-explore="Compte">
+          <div class="district-copy">
+            <h3>Compte</h3>
+            <p>Réputation, niveau de crise, vitalité et courrier.</p>
+            <span class="district-link"><span class="tally">4 fiches</span>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#arrow-right"/></svg>
+</span>
+          </div>
+          <div class="engraving" aria-hidden="true">
+            <span class="orbit"></span>
+            <svg class="artifact" aria-hidden="true" focusable="false" viewBox="0 0 160 132" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="80" cy="121" rx="52" ry="7" fill="url(#art-shade)"/>
+    <g transform="translate(80 56)">
+      <use href="#art-ribbon"/><use href="#art-ribbon" transform="scale(-1 1)"/>
+      <g transform="rotate(-7)">
+        <use href="#art-filigree"/><use href="#art-filigree" transform="rotate(45)"/>
+        <use href="#art-filigree" transform="rotate(90)"/><use href="#art-filigree" transform="rotate(135)"/>
+        <use href="#art-filigree" transform="rotate(180)"/><use href="#art-filigree" transform="rotate(225)"/>
+        <use href="#art-filigree" transform="rotate(270)"/><use href="#art-filigree" transform="rotate(315)"/>
+        <circle r="35.5" fill="#13243a" stroke="#7d4a23" stroke-width="2"/>
+        <use href="#art-ray"/><use href="#art-ray" transform="rotate(45)"/>
+        <use href="#art-ray" transform="rotate(90)"/><use href="#art-ray" transform="rotate(135)"/>
+        <use href="#art-ray" transform="rotate(180)"/><use href="#art-ray" transform="rotate(225)"/>
+        <use href="#art-ray" transform="rotate(270)"/><use href="#art-ray" transform="rotate(315)"/>
+        <circle r="31.5" fill="url(#art-gold)" stroke="#4b2d26" stroke-width="1.8"/>
+        <circle r="27.9" fill="#142634" stroke="#75401d"/>
+        <circle r="26.2" fill="url(#art-enamel)" stroke="#fcdc8c" stroke-width="1.7" stroke-dasharray=".1 3.32"/>
+        <circle r="24" fill="none" stroke="#dab16b"/>
+        <path d="M-21-19A29 29 0 0 1 4-28" stroke="#fff9cd" stroke-width="2" fill="none"/>
+        <path d="M0-24 5-11 16-16 11-5 24 0 11 5 16 16 5 11 0 24-5 11-16 16-11 5-24 0-11-5-16-16-5-11Z" fill="url(#art-gold)" stroke="#382325"/>
+        <path d="M0-24 0-5-6-4ZM24 0H5L4-6ZM0 24V5L6 4ZM-24 0H-5L-4 6Z" fill="#fff5c3"/>
+        <path d="M0-24 6-4 0-5ZM24 0 4 6 5 0ZM0 24-6 4 0 5ZM-24 0-4-6-5 0Z" fill="#905320"/>
+        <circle r="9" fill="url(#art-light)" stroke="#45301c" stroke-width="1.6"/>
+        <path d="M0-8 6 0 0 8-6 0Z" fill="#146477" stroke="#152736"/>
+        <path d="M0-8-6 0H0Z" fill="#73e8d7"/><path d="M0 8 6 0H0Z" fill="#103452"/>
+        <path d="M0-3 2 0 0 3-2 0Z" fill="#fcffcf"/>
+      </g>
+    </g>
+    <use href="#art-spark" transform="translate(32 51) scale(.8)" fill="#fbe39a" stroke="#ad6928"/>
+    <use href="#art-spark" transform="translate(119 24) scale(.7)" fill="#fffdea" stroke="#b37c34"/>
+  </svg>
+
+            <i></i><i></i>
+          </div>
+        </a>
+              <a class="district" href="#carnet?rubrique=Activit%C3%A9s" data-explore="Activités">
+          <div class="district-copy">
+            <h3>Activités</h3>
+            <p>Agenda, événements, boss et défis de la ville.</p>
+            <span class="district-link"><span class="tally">10 fiches</span>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#arrow-right"/></svg>
+</span>
+          </div>
+          <div class="engraving" aria-hidden="true">
+            <span class="orbit"></span>
+            <svg class="artifact" aria-hidden="true" focusable="false" viewBox="0 0 160 132" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="83" cy="122" rx="57" ry="7" fill="url(#art-shade)"/>
+    <g transform="rotate(-12 87 76)">
+      <circle cx="87" cy="16" r="10.8" fill="none" stroke="#17293c" stroke-width="6"/>
+      <circle cx="87" cy="16" r="10.8" fill="none" stroke="url(#art-gold)" stroke-width="3.6"/>
+      <path d="M78 11Q80 6 88 5" fill="none" stroke="#fff7c0"/>
+      <path d="M80 20Q74 25 81 30V36H93V30Q100 25 94 20Z" fill="url(#art-brass)" stroke="#39281e" stroke-width="1.6"/>
+      <path d="M82 21V28M86 20V28M90 20V28M93 21V28M79 29H95" stroke="#64391f"/>
+    </g>
+    <use href="#art-link" transform="translate(72 11) rotate(25)"/>
+    <use href="#art-link" transform="translate(59 9) rotate(-6)"/>
+    <use href="#art-link" transform="translate(46 13) rotate(-26)"/>
+    <use href="#art-link" transform="translate(35 21) rotate(-48)"/>
+    <use href="#art-link" transform="translate(27 32) rotate(-63)"/>
+    <use href="#art-link" transform="translate(22 45) rotate(-82)"/>
+    <use href="#art-link" transform="translate(21 59) rotate(-94)"/>
+    <use href="#art-link" transform="translate(24 72) rotate(-115)"/>
+    <use href="#art-link" transform="translate(32 83) rotate(-139)"/>
+    <use href="#art-link" transform="translate(44 89) rotate(-166)"/>
+    <g transform="translate(87 76)">
+      <circle cy="2" r="46.4" fill="url(#art-brass)" stroke="#142236" stroke-width="2"/>
+      <circle r="46" fill="url(#art-gold)" stroke="#532f1a"/>
+      <circle r="44" fill="none" stroke="#fff5b4"/>
+      <circle r="41.7" fill="none" stroke="#85461b" stroke-width="3.8" stroke-dasharray=".3 2.45"/>
+      <circle r="39.7" fill="#182c3f" stroke="#532717" stroke-width="1.4"/>
+      <circle r="37" fill="url(#art-dial)" stroke="#ffdb83" stroke-width="1.3"/>
+      <circle r="35" fill="none" stroke="#965529" stroke-width=".8"/>
+      <use href="#art-quarter"/><use href="#art-quarter" transform="rotate(90)"/>
+      <use href="#art-quarter" transform="rotate(180)"/><use href="#art-quarter" transform="rotate(270)"/>
+      <circle r="22.5" fill="none" stroke="#c69a5e" stroke-width=".9"/>
+      <circle r="19.8" fill="none" stroke="#b98f54" stroke-dasharray="1 2.15"/>
+      <path d="M0-21 2-6 13-13 6-2 21 0 6 2 13 13 2 6 0 21-2 6-13 13-6 2-21 0-6-2-13-13-2-6Z" fill="#f9dfa5" stroke="#c69a5e" stroke-width=".65"/>
+      <path d="M-8-18Q0-24 8-18L4-18 2-16H-2L-4-18Z" fill="#1e4860"/>
+      <circle cy="16" r="8" fill="url(#art-lapis)" stroke="#734428"/>
+      <circle cy="16" r="6.3" stroke="#f6ca7a" fill="none" stroke-dasharray=".4 2"/>
+      <path d="M-3.7 11 1 17" stroke="#fbdeb2" stroke-width="1.5"/>
+      <circle cy="16" r="1.6" fill="#fecf7b"/>
+      <path d="M4 3-6-2-12-3-21-12-9-9-5-5Z" fill="#213f51" stroke="#111f32" stroke-width="1.7"/>
+      <path d="M-2-1-18-10" stroke="#f4c778"/>
+      <path d="M-6 5 9-9 24-15 12-6Z" fill="#153b4d" stroke="#111f32" stroke-width="1.25"/>
+      <path d="M1 0 19-12" stroke="#f4c778"/>
+      <path class="hand" d="M-5-8 16 28" stroke="#bc3824" stroke-width="1.2"/>
+      <circle r="4" fill="url(#art-light)" stroke="#26303c" stroke-width="1.5"/>
+      <circle r="1.6" fill="#9b3327"/>
+      <path d="M-34-18A38 38 0 0 1-3-38" fill="none" stroke="#fffae5" stroke-width="2.1"/>
+    </g>
+    <use href="#art-spark" transform="translate(124 47) scale(.72)" fill="#fff4cc" stroke="#d7a456"/>
+  </svg>
+
+            <i></i><i></i>
+          </div>
+        </a>
+              <a class="district" href="#carnet?rubrique=Partenaires" data-explore="Partenaires">
+          <div class="district-copy">
+            <h3>Partenaires</h3>
+            <p>Équipes, niveaux, compétences et équipements.</p>
+            <span class="district-link"><span class="tally">8 fiches</span>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#arrow-right"/></svg>
+</span>
+          </div>
+          <div class="engraving" aria-hidden="true">
+            <span class="orbit"></span>
+            <svg class="artifact" aria-hidden="true" focusable="false" viewBox="0 0 160 132" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="80" cy="122" rx="60" ry="7" fill="url(#art-shade)"/>
+    <g transform="translate(49 68) rotate(-21)" color="#175965">
+      <use href="#art-card"/>
+      <path d="M-19 14Q-14 17-11 5L-15 4-15-2-19-3-15-10Q-16-26-4-27 4-36 13-27 20-31 19-17 16-10 21-1 24 11 15 14L10 22Q-2 37-19 14Z" fill="#16293a"/>
+      <path d="M-11 5Q-4 5-6-4L-1-11-3 3-10 12-15 10ZM-6-24Q0-32 6-26 8-20 1-15 6-29-6-24ZM6-14Q7-10 15-9L20-2Q14-7 11-2 12-7 6-7Z" fill="#2c7580"/>
+      <path d="M-19-21Q-11-18-8-27-4-35 9-30 3-27 0-22-9-13-19-21Z" fill="#152238" stroke="#dc9842"/>
+      <path d="M-8-26-5-32 4-31 6-24Z" fill="url(#art-silk)" stroke="#532133"/>
+      <path d="M-9-15-7-10-12-6-9 0M-6-13Q0-16 0-4T4 10M-2-18Q6-19 12-23M-17 16-7 9-8 19 0 11" fill="none" stroke="#abdbce" stroke-width="1.2"/>
+      <circle cx="-10" cy="-3" r="2" fill="#ffedbd"/>
+      <use href="#art-rank"/>
+    </g>
+    <g transform="translate(111 68) rotate(21)" color="#8f3442">
+      <use href="#art-card"/>
+      <path d="M-15 16Q-15 10-10 6L-14-4-15-14-1-29Q10-29 12-18L13-11 18-4 14-3 14 2 7 4 11 12 18 17Q5 39-15 16Z" fill="#13243a"/>
+      <path d="M6-13 12-11 6-11M11-7 9-5 5-7M3-12Q-2-12 0-7L3-6M6 4 1 4 5 5ZM10 8 4 15 14 22" fill="#f3c884" stroke="#d7a564" stroke-width=".8"/>
+      <path d="M-21-19Q-20-24-13-25L-15-35Q-5-39 9-33L9-20Q20-17 20-13 6-13-21-19Z" fill="url(#art-lapis)" stroke="#152336"/>
+      <path d="M-12-25 9-21V-17L-12-21Z" fill="url(#art-silk)" stroke="#ac6d36"/>
+      <path d="M-10-31Q-2-34 6-30M-16-19 17-14" fill="none" stroke="#f4cf90"/>
+      <path d="M-7 6 7 27 3 12ZM-5 1-16 12-11 14-14 17-1 25" stroke="#b1743a" fill="#9c4938"/>
+      <use href="#art-rank"/>
+    </g>
+    <g transform="translate(80 60) rotate(-3)" color="#233955">
+      <rect x="-32" y="-49" width="65" height="105" rx="6" fill="#101c2a" opacity=".34"/>
+      <use href="#art-card"/>
+      <path d="M-20 12Q-14 9-10 11L-6 7-6 1-12 1-13-4-17-5-13-11Q-14-25-3-27 0-34 9-30L13-24Q21-26 19-16 22-12 17-9 17-1 8 1L12 9Q18 7 20 14C14 26 6 30 0 30Q-15 29-20 12Z" fill="#18253e" stroke="#172039" stroke-width="1.35"/>
+      <path d="M-15-12Q-7-11-3-18 1-6 8-6 5-10 6-16 9-6 15-7 9-16 16-17 21-25 11-24 8-36-2-26-14-27-15-12Z" fill="url(#art-lapis)"/>
+      <path d="M-14-14Q-7-14-3-21M0-22Q-1-15 4-11M-12-18Q-6-18-3-24M8-19Q7-23 13-23M11-12Q9-17 15-19M-8-8-13-9" fill="none" stroke="#6b9aa8"/>
+      <path d="M-12-24Q-10-33-2-32 2-31 0-38 12-29 0-28 11-29 16-24 5-26 1-21Z" fill="#145568" stroke="#141e36"/>
+      <path d="M-9-26Q3-32 1-35M-9-23Q1-24 6-27L15-24M-3-25Q5-20 14-22" fill="none" stroke="#f5c46b" stroke-width="1.25"/>
+      <use href="#art-star" transform="translate(6 -24) scale(.8)" fill="#ffe2a0"/>
+      <path d="M-7 1-4 1-6 4M-2-5Q-3-10 1-8M2-6 5-3 0-2 4 3 0 12" stroke="#d29a4c" stroke-width="1.1" fill="none"/>
+      <circle cy="-4" r="1.8" fill="#f8dda0"/><path d="M0-3Q4 5 0 5T0-3" fill="#59cec8" stroke="#fbe8b6"/>
+      <path d="M-20 13-12 9-5 14 4 10 5 6 16 6 18 13 10 16 16 18 6 27-9 20-16 17Z" fill="url(#art-enamel)" stroke="#19253c"/>
+      <path d="M-4 10 9 2 14 5Q6 16 1 25L-3 17-6 23-10 20-7 14-11 10-8 8Z" fill="url(#art-dial)" stroke="#945c28"/>
+      <path d="M-16 14Q-12 16-8 23M14 8 6 17 10 18 3 27M-8 13-4 20 4 10" fill="none" stroke="#f1bc64"/>
+      <circle cx="-5" cy="14" r="3.5" fill="#14757a" stroke="#ffd484" stroke-width="1.6"/>
+      <use href="#art-rank"/>
+    </g>
+    <use href="#art-spark" transform="translate(47 33) scale(.55)" fill="#fff9cd" stroke="#e9b65a"/>
+  </svg>
+
+            <i></i><i></i>
+          </div>
+        </a>
+              <a class="district" href="#carnet?rubrique=Inventaire" data-explore="Inventaire">
+          <div class="district-copy">
+            <h3>Inventaire</h3>
+            <p>Monnaies, matériaux, réserves et coffres.</p>
+            <span class="district-link"><span class="tally">4 fiches</span>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#arrow-right"/></svg>
+</span>
+          </div>
+          <div class="engraving" aria-hidden="true">
+            <span class="orbit"></span>
+            <svg class="artifact" aria-hidden="true" focusable="false" viewBox="0 0 160 132" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="81" cy="117" rx="76" ry="11" fill="url(#art-shade)"/>
+    <g transform="rotate(-5 80 74)" stroke="#291f2b" stroke-width="1.5">
+      <path d="M24 111V116Q30 119 35 116L36 111M104 111V116Q110 119 115 115V111M130 105V110Q135 112 139 108V103" fill="url(#art-brass)"/>
+      <path d="M41 47Q55 40 56 26C60 4 104 8 105 27L107 41 93 39C101 11 62 13 65 34L56 48Z" fill="url(#art-strap)" stroke-width="2"/>
+      <path d="M55 41C57 34 58 16 72 16Q102 10 102 30" stroke="#e39145" stroke-width="2.1" fill="none"/>
+      <path d="M63 16Q79 7 96 16L93 22Q82 16 67 22Z" fill="url(#art-leather)"/>
+      <path d="M67 16Q80 11 94 16" stroke="#f5c67f" stroke-dasharray="2 2" fill="none"/>
+      <path d="M45 31H65V45H45ZM94 31H110V46H94Z" fill="url(#art-brass)"/>
+      <path d="M48 33H61L56 40H45ZM96 33H108L109 40H97Z" fill="#713829"/>
+      <path d="M18 45Q19 37 39 36L117 36Q130 35 134 50L148 85Q151 106 140 111L116 116 25 114Q9 112 10 96L12 62Z" fill="url(#art-leather)" stroke-width="2.5"/>
+      <path d="M112 43Q125 33 130 45L145 87Q148 102 140 108L118 115Z" fill="url(#art-strap)"/>
+      <path d="M121 49Q133 41 134 62L145 91Q144 105 136 105L118 113Z" fill="url(#art-leather)"/>
+      <path d="M121 61Q130 67 136 57L131 75Q138 79 143 73L138 91 146 99 128 111 115 112Z" fill="#522623" stroke-width=".8"/>
+      <path d="M121 54Q135 42 129 65M137 69Q143 77 136 87M141 99Q142 104 126 107" fill="none" stroke="#d58243"/>
+      <path d="M18 48Q26 43 41 44H111Q122 43 122 58L124 103Q124 115 111 115H28Q12 115 11 100L12 68Z" fill="url(#art-leather)" stroke-width="2"/>
+      <path d="M11 80L121 72V106Q122 114 111 114H25Q8 112 11 98Z" fill="url(#art-hatch)" opacity=".55" stroke="none"/>
+      <path d="M15 68Q30 87 69 84T120 70V82Q99 93 68 90T15 82Z" fill="#37171a" opacity=".52" stroke="none"/>
+      <path d="M13 59Q16 43 25 42H111Q120 44 120 55L119 72Q104 81 66 81T12 72Z" fill="url(#art-leather)" stroke-width="2.5"/>
+      <path d="M16 70Q33 78 66 78T116 70M16 87V101Q15 111 30 111H106Q119 112 118 101V88" stroke="#efbb72" stroke-dasharray="1.8 2.5" stroke-width="1" fill="none"/>
+      <path d="M19 48H115Q129 45 127 39L120 37H36Q16 37 19 48Z" fill="url(#art-brass)"/>
+      <path d="M19 46H113L126 40M20 53Q22 50 42 51H108" stroke="#f4c078" fill="none"/>
+      <path d="M57 39H73L76 46H55Z" fill="url(#art-light)"/>
+      <path d="M80 39V36Q83 31 88 34L86 39Z" fill="url(#art-brass)"/>
+      <path d="M15 96Q32 95 31 115H22Q8 112 11 96ZM122 96Q104 95 104 115H114Q125 113 124 96Z" fill="url(#art-gold)"/>
+      <path d="M18 102Q24 103 25 111M117 102Q110 103 109 111" fill="none" stroke="#f7cf8e" stroke-width="2"/>
+      <use href="#art-buckle" transform="translate(34 68)"/>
+      <use href="#art-buckle" transform="translate(98 68)"/>
+      <path d="M55 66Q66 59 77 66V80L66 90 55 80Z" fill="url(#art-brass)"/>
+      <path d="M58 67Q66 63 74 67V79L66 86 58 79Z" fill="url(#art-light)" stroke="#a26732"/>
+      <path d="M64 74a3 3 0 1 1 4 0L69 80H63Z" fill="#2d2430" stroke="none"/>
+      <path d="M62 59Q53 53 46 58Q48 62 54 61M71 59Q79 53 86 58Q84 62 78 61M45 93Q58 92 66 100Q73 92 87 93" fill="none" stroke="#efba74" stroke-width="1.1"/>
+      <path d="M110 41Q130 41 126 70" fill="none" stroke="#30222d" stroke-width="3"/>
+      <path d="M110 41Q129 42 126 70" fill="none" stroke="#edb85c" stroke-width="1"/>
+      <g transform="translate(125 67) rotate(14)">
+        <path d="M-8 5-3-2H3L8 5V24H-8Z" fill="url(#art-enamel)" stroke="#361f1d" stroke-width="2"/>
+        <path d="M-6 6-2 0H2L6 6V22H-6Z" fill="none" stroke="#e2af5f" stroke-width=".9"/>
+        <circle cy="3" r="1.8" fill="#eac076"/>
+        <use href="#art-spark" transform="translate(0 13) scale(.56)" fill="#ffd994" stroke="none"/>
+      </g>
+    </g>
+    <use href="#art-spark" transform="translate(34 49) scale(.54)" fill="#fff6c8"/>
+  </svg>
+
+            <i></i><i></i>
+          </div>
+        </a>
+              <a class="district" href="#carnet?rubrique=Monde" data-explore="Monde">
+          <div class="district-copy">
+            <h3>Monde</h3>
+            <p>Quêtes, quartiers, affaires et hauts faits.</p>
+            <span class="district-link"><span class="tally">4 fiches</span>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#arrow-right"/></svg>
+</span>
+          </div>
+          <div class="engraving" aria-hidden="true">
+            <span class="orbit"></span>
+            <svg class="artifact" aria-hidden="true" focusable="false" viewBox="0 0 160 132" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="80" cy="122" rx="51" ry="8" fill="url(#art-shade)"/>
+    <g stroke="#192637" stroke-width="1.7">
+      <path d="M47 117Q80 108 113 117L115 122Q81 132 45 122Z" fill="url(#art-strap)"/>
+      <ellipse cx="80" cy="117" rx="33" ry="6" fill="url(#art-gold)"/>
+      <path d="M69 94Q75 97 64 105L67 108Q66 113 53 114V117Q80 124 107 117V114Q95 113 93 108L96 105Q85 97 91 94Z" fill="url(#art-brass)"/>
+      <path d="M60 113Q80 119 100 113M65 106Q80 111 95 106M68 102Q80 106 92 102" fill="none" stroke="#48301e"/>
+      <path d="M69 109 69 114M74 110 74 115M80 111V116M86 110 86 115M91 109 91 114" stroke="#fdd182" stroke-width="1.6"/>
+    </g>
+    <g transform="translate(80 54) rotate(23)">
+      <path d="M0-51A51 51 0 0 0 0 51V43A43 43 0 0 1 0-43Z" fill="url(#art-gold)" stroke="#252437" stroke-width="1.8"/>
+      <path d="M-1-47A47 47 0 0 0-1 47" fill="none" stroke="#784223" stroke-dasharray=".7 3.2" stroke-width="3.3"/>
+      <path d="M-4-48A48 48 0 0 0-48-2" stroke="#fff9cd" fill="none"/>
+      <path d="M-3-54H3V54H-3Z" fill="url(#art-brass)" stroke="#442518"/>
+      <path d="M-6-46V-49H6V-46ZM-6 46V49H6V46Z" fill="url(#art-gold)" stroke="#44301e"/>
+      <circle cy="-53" r="3.1" fill="url(#art-light)" stroke="#152336" stroke-width="1.3"/>
+      <circle r="41.5" fill="url(#art-enamel)" stroke="#101c30" stroke-width="2.6"/>
+      <use href="#art-islands" transform="translate(1 1.7)" fill="#112d3b" opacity=".8"/>
+      <use href="#art-islands" fill="url(#art-light)" stroke="#533720" stroke-width=".9"/>
+      <path d="M-20 1-13-3H-4L1 3 12 9 10 5 4-5 9-3 15 3 18 2 20-2 17-6 24-2 27 6 30 3 30-4 34-7 37-3 38-7 31-18 17-22 8-21-3-14 3-10 5-6 0-5-7-6-16-5Z" fill="#d27d38" opacity=".6"/>
+      <path d="M-17 11-11 12-8 9-5 13 0 10 1 15 10 21 5 29 1 31-3 22-6 15-16 16Z" fill="#b77437"/>
+      <path d="M-13 0-10 2-1 1M-15 5-11 4-5 5M1 22 5 21 8 15M14-23Q18-19 22-20L27-12M6-16 11-18 15-15M-7-16-2-19-3-23" fill="none" stroke="#ad642d" stroke-width=".85"/>
+      <g fill="none" stroke="#6b402c" stroke-width=".9" opacity=".64">
+        <ellipse rx="15" ry="41"/><ellipse rx="31" ry="41"/>
+        <path d="M0-41V41M-32-26Q0-17 32-26M-39-15Q0-7 39-15M-40 11Q0 21 40 11M-33 25Q0 35 33 25"/>
+      </g>
+      <g fill="none" stroke="#f4d28c" stroke-width=".7" opacity=".6">
+        <ellipse rx="15.8" ry="41"/><ellipse rx="31.8" ry="41"/>
+        <path d="M-32-27Q0-18 32-27M-39-16Q0-8 39-16M-40 10Q0 20 40 10M-33 24Q0 34 33 24"/>
+      </g>
+      <path d="M23-34A41 41 0 0 1-32 26Q3 45 24 11 36-9 23-34Z" fill="url(#art-hatch)"/>
+      <path d="M26-30A40 40 0 0 1-24 32Q8 41 28 11 37-6 26-30Z" fill="#0a1c39" opacity=".35"/>
+      <circle r="40.2" fill="none" stroke="#d3a462" stroke-width="1.1"/>
+      <path d="M-36 17A40 40 0 0 1-27-29" fill="none" stroke="#ffffd5" stroke-width="1.8"/>
+      <path d="M-35-9Q-25-38 0-35-25-26-35-9Z" fill="#fffde1" opacity=".32"/>
+      <path d="M-41-3Q0 7 41-3L41 2Q0 13-41 2Z" fill="url(#art-brass)" stroke="#533125" stroke-width="1.2"/>
+      <path d="M-40-2Q0 8 40-2" stroke="#fff4ba" fill="none"/>
+      <circle cx="-47" r="5" fill="url(#art-light)" stroke="#351f21" stroke-width="1.4"/>
+      <circle cx="-47" r="2" fill="#24566b"/>
+    </g>
+    <use href="#art-spark" transform="translate(44 34) scale(.71)" fill="#fff8d8" stroke="#c58e3f"/>
+  </svg>
+
+            <i></i><i></i>
+          </div>
+        </a>
+              <a class="district" href="#carnet?rubrique=R%C3%A9v%C3%A9lations" data-explore="Révélations">
+          <div class="district-copy">
+            <h3>Révélations</h3>
+            <p>Bannières, historique des tirages et boutique.</p>
+            <span class="district-link"><span class="tally">4 fiches</span>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#arrow-right"/></svg>
+</span>
+          </div>
+          <div class="engraving" aria-hidden="true">
+            <span class="orbit"></span>
+            <svg class="artifact" aria-hidden="true" focusable="false" viewBox="0 0 160 132" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="80" cy="123" rx="39" ry="6" fill="url(#art-shade)"/>
+    <ellipse cx="80" cy="65" rx="69" ry="59" fill="url(#art-halo)" opacity=".7"/>
+    <g fill="none" stroke-width="1.2">
+      <path d="M44 46Q13 30 24 19T75 30C112 52 162 95 132 109Q121 115 102 105" stroke="#9e6128"/>
+      <path d="M51 53C6 37 15 9 41 18Q82 29 108 58" stroke="#dd9c47" stroke-width="2"/>
+      <path d="M46 98Q20 112 13 101C-1 79 120 3 142 30Q155 45 104 73" stroke="#884b26" stroke-width="2.5"/>
+      <path d="M32 63C75 30 133 11 142 27Q155 43 113 66" stroke="#e2a853"/>
+      <path d="M42 114C2 91 131 15 127 49" stroke="#b37c3a" stroke-dasharray=".1 4.5" stroke-width="2.1"/>
+    </g>
+    <g stroke="#26293f" stroke-width="1.35">
+      <path d="M34 67 22 56 26 37 35 49Z" fill="url(#art-enamel)"/>
+      <path d="M34 67 22 56 27 54 26 37" fill="#6ec7d0" stroke="#ddfffb" stroke-width=".6"/>
+      <path d="M114 51 119 34 138 21 130 40Z" fill="url(#art-quartz)"/>
+      <path d="M114 51 124 39 138 21 119 34Z" fill="#afdcff" stroke="#f7edff" stroke-width=".65"/>
+      <path d="M133 69 140 53 147 60Z" fill="#3ba5a4"/>
+      <path d="M26 114 35 95 49 90 43 101Z" fill="url(#art-quartz)"/>
+      <path d="M26 114 35 95 49 90 38 99Z" fill="#ccbced" stroke="none"/>
+      <path d="M119 88 130 93 131 109 122 101Z" fill="#246884"/>
+      <path d="M120 89 126 95 130 107 122 101Z" fill="#78d8cd" stroke="none"/>
+    </g>
+    <g transform="translate(80 62) rotate(10)">
+      <path d="M0-57 27-29 34-4 0 54-34-4-27-29Z" fill="url(#art-quartz)" stroke="#19203d" stroke-width="2.7"/>
+      <path d="M0-57 17-25 34-4 27-29Z" fill="#7451b2"/>
+      <path d="M0-57-17-25-34-4-27-29Z" fill="#82c5ea"/>
+      <path d="M0-57 17-25 0-31-17-25Z" fill="#f3e5ff"/>
+      <path d="M-34-4-16-1 0 54Z" fill="#4a68af"/>
+      <path d="M34-4 16-1 0 54Z" fill="#38307d"/>
+      <path d="M0-31-17-25-16-1 0 54Z" fill="#c19cf6"/>
+      <path d="M0-31 16-1 0 54Z" fill="#4a31a6"/>
+      <path d="M-17-25-16-1-34-4Z" fill="#c1eff8"/>
+      <path d="M17-25 16-1 34-4Z" fill="#346b9d"/>
+      <path d="M0-31 16-1 0 9-16-1Z" fill="url(#art-quartz)"/>
+      <path d="M0 54-16-1 0 9Z" fill="#6ebdef"/>
+      <path d="M0 54-8 23 0 33 16-1Z" fill="#273878"/>
+      <path d="M0-31-17-25-16-1-34-4-27-29 0-57 27-29 34-4 16-1 17-25 0-31-16-1 0 9 16-1 0-31V-57L-17-25-34-4M0-57 17-25 34-4M0 54-16-1M16-1 0 54V9" fill="none" stroke="#fff2fd" stroke-width=".95"/>
+      <path d="M-27-29-17-25-12-36 0-57-17-33ZM-16-1-3-29-14-14ZM0 9-11 2 0 24ZM0-31 12-17 8-25ZM0 33 2 23 9 15Z" fill="#fff" opacity=".74"/>
+      <path d="m-11-40 11-17 10 17-10-10Z" fill="url(#art-light)" stroke="#b97536"/>
+    </g>
+    <path d="M16 87C4 119 102 68 139 40 115 70-6 137 16 87Z" fill="url(#art-gold)" stroke="#8d4a20" stroke-width="1.05"/>
+    <path d="M14 92Q16 123 126 50" fill="none" stroke="#fff8c4" stroke-width="1.55"/>
+    <path d="M116 69C147 100 132 105 93 84Q66 70 43 49C81 92 176 135 116 69Z" fill="url(#art-light)" stroke="#b77625"/>
+    <g fill="url(#art-light)" stroke="#a06c2f" stroke-width="1.25">
+      <use href="#art-spark" transform="translate(50 24) scale(.95)"/>
+      <use href="#art-spark" transform="translate(120 71) scale(1.2)"/>
+      <use href="#art-spark" transform="translate(48 104) scale(.6)"/>
+      <use href="#art-spark" transform="translate(107 110) scale(.68)"/>
+      <circle cx="34" cy="79" r="3"/><circle cx="116" cy="12" r="2"/>
+      <circle cx="20" cy="57" r="1.8"/><circle cx="140" cy="87" r="2"/>
+    </g>
+    <use href="#art-spark" transform="translate(66 53) scale(.95)" fill="#fff9f9"/>
+    <use href="#art-spark" transform="translate(94 37) scale(.38)" fill="#fff9f9"/>
+  </svg>
+
+            <i></i><i></i>
+          </div>
+        </a>
+          </div>
+  </section>
+
+  <section class="trail" aria-labelledby="trail-title">
+    <div class="trail-intro">
+      <span class="label" id="trail-count">0 sur 3 fiches validées</span>
+      <h2 id="trail-title">Tes premiers pas</h2>
+    </div>
+    <div class="stamps">
+              <button type="button" class="stamp" data-step="reputation">
+          <span class="token" aria-hidden="true">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#medal"/></svg>
+  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#check"/></svg>
+</span>
+          <span>Réputation et crise<small>À faire</small></span>
+        </button>
+              <button type="button" class="stamp" data-step="groupes">
+          <span class="token" aria-hidden="true">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#users-round"/></svg>
+  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#check"/></svg>
+</span>
+          <span>Équipe active<small>À faire</small></span>
+        </button>
+              <button type="button" class="stamp" data-step="traces">
+          <span class="token" aria-hidden="true">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#compass"/></svg>
+  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#check"/></svg>
+</span>
+          <span>Agenda du jour<small>À faire</small></span>
+        </button>
+          </div>
+  </section>
+
+  <section aria-labelledby="tools-title">
+    <div class="explore-heading">
+      <h2 id="tools-title">Tes outils</h2>
+      <span class="line" aria-hidden="true"></span>
+      <p class="local-note">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#lock-keyhole"/></svg>
+Tout reste dans ton navigateur</p>
+    </div>
+    <div class="utilities">
+      <a href="#bilan">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chart-column"/></svg>
+<span><strong>Mon bilan</strong><span id="album-count">Parcours tes captures, relis tes notes et exporte ton bilan en texte ou en PDF.</span></span>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+</a>
+      <button type="button" id="home-print">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#printer"/></svg>
+<span><strong>Liste à imprimer</strong><span>Garde le guide des trois écrans sous la main pendant ta partie.</span></span>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+</button>
+      <a href="#sauvegardes">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#archive"/></svg>
+<span><strong>Sauvegardes</strong><span>Enregistre une copie de ton carnet ou restaure-la sur un autre appareil.</span></span>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+</a>
+    </div>
+  </section>
+</div>
+      <div class="workspace" id="workspace" data-route="carnet" hidden>
+        <aside>
+          <div class="panel side">
+            <div class="progress-label"><h2>Progression</h2><strong id="percent">0 %</strong></div>
+            <progress id="progress" max="34" value="0" aria-label="Fiches validées"></progress>
+            <span id="counts">0 sur 34 fiches validées</span>
+            <div class="rule"></div>
+            <h3 class="label">Parcours</h3>
+            <div class="categories" role="group" aria-label="Catégories">
+            <button id="quick" aria-pressed="true">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#sparkles"/></svg>
+L’essentiel<span>3</span></button>
+              <button data-area="" aria-pressed="false">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#layout-grid"/></svg>
+Toutes les fiches<span>34</span></button>
+              <h3 class="label">Par catégorie</h3>
+                              <button data-area="Compte" aria-pressed="false">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#user-round"/></svg>
+Compte<span>4</span></button>
+                              <button data-area="Activités" aria-pressed="false">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#calendar-days"/></svg>
+Activités<span>10</span></button>
+                              <button data-area="Partenaires" aria-pressed="false">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#users-round"/></svg>
+Partenaires<span>8</span></button>
+                              <button data-area="Inventaire" aria-pressed="false">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#backpack"/></svg>
+Inventaire<span>4</span></button>
+                              <button data-area="Monde" aria-pressed="false">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#map"/></svg>
+Monde<span>4</span></button>
+                              <button data-area="Révélations" aria-pressed="false">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#sparkles"/></svg>
+Révélations<span>4</span></button>
+                          </div>
+          </div>
+          <p class="private">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#lock-keyhole"/></svg>
+<span>Tes données restent dans ce navigateur.</span></p>
+        </aside>
+        <div class="checklist">
+          <div class="filters">
+            <label class="control">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#search"/></svg>
+<input type="search" id="search" aria-label="Rechercher une fiche" placeholder="Rechercher une fiche…" autocomplete="off"></label>
+            <label class="control select">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#list-filter"/></svg>
+<select id="status" aria-label="Filtrer par statut">
+              <option value="all">Tous les statuts</option><option value="empty">À faire</option>
+              <option value="started">En cours</option><option value="done">Validées</option>
+            </select>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-down"/></svg>
+</label>
+          </div>
+          <p id="results" class="sr" role="status"></p>
+          <section id="basics" class="group" hidden>
+            <div class="section-title"><h2>L’essentiel</h2><span class="fraction"></span><span class="line"></span></div>
+            <div id="quick-rows" class="rows"></div>
+            <div class="quick-actions">
+              <button id="start" type="button" class="secondary"><span>Commencer</span>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#arrow-right"/></svg>
+</button>
+              <button type="button" id="all-screens">Voir les 34 fiches</button>
+            </div>
+          </section>
+                      <section class="group" data-group="Compte">
+              <div class="section-title"><h2>Compte</h2><span class="fraction">0 / 4</span><span class="line"></span></div>
+              <div class="rows">
+                                  <button type="button" class="row" data-screen="session" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#globe"/></svg>
+</span>
+                    <span class="row-copy"><strong>Version et serveur</strong>
+                    <span class="path">Écran de titre <span aria-hidden="true">›</span> Choix du serveur</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="reputation" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#medal"/></svg>
+</span>
+                    <span class="row-copy"><strong>Réputation et niveau de crise</strong>
+                    <span class="path">Échap <span aria-hidden="true">›</span> Barre supérieure <span aria-hidden="true">›</span> Rang de réputation <span aria-hidden="true">›</span> Vestigia</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="vitalite" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#zap"/></svg>
+</span>
+                    <span class="row-copy"><strong>Vitalité et prochaine recharge</strong>
+                    <span class="path">F2 <span aria-hidden="true">›</span> Agenda <span aria-hidden="true">›</span> Compteur de vitalité</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="courrier" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#mail"/></svg>
+</span>
+                    <span class="row-copy"><strong>Courrier de récompenses</strong>
+                    <span class="path">I <span aria-hidden="true">›</span> Courrier <span aria-hidden="true">›</span> Liste des messages</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                              </div>
+            </section>
+                      <section class="group" data-group="Activités">
+              <div class="section-title"><h2>Activités</h2><span class="fraction">0 / 10</span><span class="line"></span></div>
+              <div class="rows">
+                                  <button type="button" class="row" data-screen="traces" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#compass"/></svg>
+</span>
+                    <span class="row-copy"><strong>Exploration de la ville</strong>
+                    <span class="path">F2 <span aria-hidden="true">›</span> Agenda <span aria-hidden="true">›</span> Exploration de la ville</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="plan" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#list-checks"/></svg>
+</span>
+                    <span class="row-copy"><strong>Plan par étapes</strong>
+                    <span class="path">K <span aria-hidden="true">›</span> Plan par étapes <span aria-hidden="true">›</span> Phase en cours</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="evenements" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#gift"/></svg>
+</span>
+                    <span class="row-copy"><strong>Événements et connexions</strong>
+                    <span class="path">F1 <span aria-hidden="true">›</span> Événements de la ville <span aria-hidden="true">›</span> Calendriers et événements actifs</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="mandat" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#scroll-text"/></svg>
+</span>
+                    <span class="row-copy"><strong>Passe et récompenses de saison</strong>
+                    <span class="path">L <span aria-hidden="true">›</span> Mandat de recherche de la vérité <span aria-hidden="true">›</span> Progression et registres</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="epreuves" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#swords"/></svg>
+</span>
+                    <span class="row-copy"><strong>Matériaux et coût des épreuves</strong>
+                    <span class="path">F2 <span aria-hidden="true">›</span> Agenda <span aria-hidden="true">›</span> Épreuves de détective <span aria-hidden="true">›</span> Aperçu des récompenses</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="boss" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#skull"/></svg>
+</span>
+                    <span class="row-copy"><strong>Comptes rendus d’enquête</strong>
+                    <span class="path">F2 <span aria-hidden="true">›</span> Agenda <span aria-hidden="true">›</span> Épreuves de détective <span aria-hidden="true">›</span> Comptes rendus d’enquête</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="hilbert" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#hotel"/></svg>
+</span>
+                    <span class="row-copy"><strong>Hôtel Hilbert</strong>
+                    <span class="path">Hôtel Hilbert <span aria-hidden="true">›</span> Accueil <span aria-hidden="true">›</span> Ailes et récompenses</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="projets" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#target"/></svg>
+</span>
+                    <span class="row-copy"><strong>Expérience de pensée · projets</strong>
+                    <span class="path">Expérience de pensée <span aria-hidden="true">›</span> Projet en cours <span aria-hidden="true">›</span> Salles</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="cycle" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#orbit"/></svg>
+</span>
+                    <span class="row-copy"><strong>Expérience de pensée · cycle</strong>
+                    <span class="path">Expérience de pensée <span aria-hidden="true">›</span> Cycle en cours</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="primes" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#scroll-text"/></svg>
+</span>
+                    <span class="row-copy"><strong>Avis de recherche</strong>
+                    <span class="path">Comité des commissions civiques <span aria-hidden="true">›</span> Avis de recherche ou registre des primes</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                              </div>
+            </section>
+                      <section class="group" data-group="Partenaires">
+              <div class="section-title"><h2>Partenaires</h2><span class="fraction">0 / 8</span><span class="line"></span></div>
+              <div class="rows">
+                                  <button type="button" class="row" data-screen="groupes" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#users-round"/></svg>
+</span>
+                    <span class="row-copy"><strong>Équipe et collection complète</strong>
+                    <span class="path">T <span aria-hidden="true">›</span> Partenaires, puis C <span aria-hidden="true">›</span> Personnages</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="niveaux" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chart-column-increasing"/></svg>
+</span>
+                    <span class="row-copy"><strong>Niveau et statistiques</strong>
+                    <span class="path">C <span aria-hidden="true">›</span> Personnages <span aria-hidden="true">›</span> Fiche du personnage <span aria-hidden="true">›</span> Niveau et statistiques</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="methodes" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#network"/></svg>
+</span>
+                    <span class="row-copy"><strong>Méthodes et passifs</strong>
+                    <span class="path">C <span aria-hidden="true">›</span> Personnages <span aria-hidden="true">›</span> Méthodes <span aria-hidden="true">›</span> Détail des nœuds</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="psyche" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#brain"/></svg>
+</span>
+                    <span class="row-copy"><strong>Psyché et effets conditionnels</strong>
+                    <span class="path">C <span aria-hidden="true">›</span> Personnages <span aria-hidden="true">›</span> Psyché</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="mobile" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#smartphone"/></svg>
+</span>
+                    <span class="row-copy"><strong>Mobile équipé</strong>
+                    <span class="path">C <span aria-hidden="true">›</span> Personnages <span aria-hidden="true">›</span> Mobile <span aria-hidden="true">›</span> Carte équipée</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="outils" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#wrench"/></svg>
+</span>
+                    <span class="row-copy"><strong>Outils par emplacement</strong>
+                    <span class="path">C <span aria-hidden="true">›</span> Personnages <span aria-hidden="true">›</span> Équipement <span aria-hidden="true">›</span> Outils</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="epiphanies" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#flame"/></svg>
+</span>
+                    <span class="row-copy"><strong>Épiphanie et addendas</strong>
+                    <span class="path">C <span aria-hidden="true">›</span> Personnages <span aria-hidden="true">›</span> Épiphanie <span aria-hidden="true">›</span> Perfection et Addenda</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="reacteur" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#cpu"/></svg>
+</span>
+                    <span class="row-copy"><strong>Réacteur et catalyseurs</strong>
+                    <span class="path">C <span aria-hidden="true">›</span> Personnages <span aria-hidden="true">›</span> Réacteur <span aria-hidden="true">›</span> Catalyseurs</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                              </div>
+            </section>
+                      <section class="group" data-group="Inventaire">
+              <div class="section-title"><h2>Inventaire</h2><span class="fraction">0 / 4</span><span class="line"></span></div>
+              <div class="rows">
+                                  <button type="button" class="row" data-screen="reserves" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#coins"/></svg>
+</span>
+                    <span class="row-copy"><strong>Monnaies et réserves d’EXP</strong>
+                    <span class="path">B <span aria-hidden="true">›</span> Sac <span aria-hidden="true">›</span> Ressources et consommables</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="materiaux" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#boxes"/></svg>
+</span>
+                    <span class="row-copy"><strong>Matériaux et recettes</strong>
+                    <span class="path">B <span aria-hidden="true">›</span> Sac <span aria-hidden="true">›</span> Matériaux, puis Échap <span aria-hidden="true">›</span> Fabrication <span aria-hidden="true">›</span> Conversion de matériaux</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="boites" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#package-open"/></svg>
+</span>
+                    <span class="row-copy"><strong>Caisses, sélecteurs et cadeaux</strong>
+                    <span class="path">B <span aria-hidden="true">›</span> Sac <span aria-hidden="true">›</span> Caisses et objets de choix</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="stockgear" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#shield"/></svg>
+</span>
+                    <span class="row-copy"><strong>Équipement en réserve</strong>
+                    <span class="path">B <span aria-hidden="true">›</span> Sac ou collection d’équipement <span aria-hidden="true">›</span> Mobiles, Outils et Épiphanies</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                              </div>
+            </section>
+                      <section class="group" data-group="Monde">
+              <div class="section-title"><h2>Monde</h2><span class="fraction">0 / 4</span><span class="line"></span></div>
+              <div class="rows">
+                                  <button type="button" class="row" data-screen="quetes" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#notebook-pen"/></svg>
+</span>
+                    <span class="row-copy"><strong>Quêtes et gains de réputation</strong>
+                    <span class="path">J <span aria-hidden="true">›</span> Missions <span aria-hidden="true">›</span> Détails des quêtes</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="quartiers" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#map-pinned"/></svg>
+</span>
+                    <span class="row-copy"><strong>Carte et exploration par quartier</strong>
+                    <span class="path">M <span aria-hidden="true">›</span> Carte <span aria-hidden="true">›</span> Quartier <span aria-hidden="true">›</span> Progression d’exploration</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="ville" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#building-2"/></svg>
+</span>
+                    <span class="row-copy"><strong>Affaires urbaines et loisirs</strong>
+                    <span class="path">Échap <span aria-hidden="true">›</span> Affaires urbaines <span aria-hidden="true">›</span> Popularité, propriétés et loisirs</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="collection" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#trophy"/></svg>
+</span>
+                    <span class="row-copy"><strong>Confiance, collections et hauts faits</strong>
+                    <span class="path">Menu <span aria-hidden="true">›</span> Connaissances, puis Collections et Hauts faits</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                              </div>
+            </section>
+                      <section class="group" data-group="Révélations">
+              <div class="section-title"><h2>Révélations</h2><span class="fraction">0 / 4</span><span class="line"></span></div>
+              <div class="rows">
+                                  <button type="button" class="row" data-screen="limite" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#crown"/></svg>
+</span>
+                    <span class="row-copy"><strong>Personnage limité</strong>
+                    <span class="path">F3 <span aria-hidden="true">›</span> Révélation <span aria-hidden="true">›</span> Répertoire limité <span aria-hidden="true">›</span> Détails et historique</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="monologue" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#mic-vocal"/></svg>
+</span>
+                    <span class="row-copy"><strong>Mobile limité</strong>
+                    <span class="path">F3 <span aria-hidden="true">›</span> Révélation <span aria-hidden="true">›</span> Monologue limité <span aria-hidden="true">›</span> Détails et historique</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="standard" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#clapperboard"/></svg>
+</span>
+                    <span class="row-copy"><strong>Bannières permanentes et débutant</strong>
+                    <span class="path">F3 <span aria-hidden="true">›</span> Révélation <span aria-hidden="true">›</span> Débutant, Répertoire standard et Monologue standard</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                                  <button type="button" class="row" data-screen="boutique" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#shopping-bag"/></svg>
+</span>
+                    <span class="row-copy"><strong>Boutique et soldes échangeables</strong>
+                    <span class="path">F5 <span aria-hidden="true">›</span> Boutique <span aria-hidden="true">›</span> Échanges et offres</span></span>
+                    <span class="badge">À faire</span>  <svg class="icon next" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#chevron-right"/></svg>
+
+                  </button>
+                              </div>
+            </section>
+                    <div class="empty panel" id="no-results" hidden>
+              <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#search-x"/></svg>
+<h2>Aucune fiche trouvée</h2>
+            <button type="button" class="secondary" id="unfilter">Effacer les filtres</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="summary" data-route="bilan" hidden aria-labelledby="recap-title">
+        <div class="eyebrow"><span aria-hidden="true"></span>Silver Palace<span aria-hidden="true"></span></div>
+
+      <div class="heading-row">
+        <h1 id="recap-title">Mon bilan</h1>
+        <div class="actions">
+          <button class="secondary" id="copy">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#clipboard-copy"/></svg>
+Copier le texte</button>
+          <button class="primary" id="print">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#printer"/></svg>
+Imprimer / PDF</button>
+        </div>
+      </div>
+      <p class="lead" id="summary-caption"></p>
+      <div id="summary-photos" class="panel" hidden></div>
+      <div id="summary-content"></div>
+    </section>
+    <section id="backups" data-route="sauvegardes" hidden aria-labelledby="backup-title">
+        <div class="eyebrow"><span aria-hidden="true"></span>Silver Palace<span aria-hidden="true"></span></div>
+
+      <h1 id="backup-title">Sauvegardes</h1>
+      <p class="lead">Les fiches et les captures restent dans ce navigateur. Télécharge une copie avant d’effacer les données du site ou de changer d’appareil.</p>
+      <p class="notice" id="size"></p>
+      <div class="backup-grid">
+        <article class="panel">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#file-down"/></svg>
+<h2>Exporter le carnet</h2><p>Tes fiches et tes captures sont réunies dans un seul fichier. Au-delà de 32 Mio d’images, le format .argentia remplace automatiquement le JSON.</p><label class="photo-option"><input id="include-images" type="checkbox" checked> Inclure les images dans la sauvegarde</label><button class="primary" data-export>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#download"/></svg>
+Télécharger ma copie</button></article>
+        <article class="panel">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#file-up"/></svg>
+<h2>Restaurer une copie</h2><p>Choisis une copie .argentia (2 Gio maximum) ou JSON (256 Mio maximum). Pour l’ancien carnet, seuls les champs des fiches de relevé et leurs notes seront repris.</p><input type="file" id="import-backup" accept=".json,.argentia,application/json" hidden><button class="secondary" id="pick-backup">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#upload"/></svg>
+Choisir un fichier</button></article>
+        <article class="panel reset"><div><h2>Effacer le carnet local</h2><p>Supprime toutes les fiches et captures enregistrées dans ce navigateur.</p></div><button class="secondary danger" id="clear">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#trash-2"/></svg>
+Tout effacer</button></article>
+      </div>
+      <p id="backup-message" role="status"></p>
+    </section>
+    <div id="catalog" hidden>[{&quot;id&quot;:&quot;session&quot;,&quot;area&quot;:&quot;Compte&quot;,&quot;title&quot;:&quot;Version et serveur&quot;,&quot;path&quot;:&quot;\u00c9cran de titre \u2192 Choix du serveur&quot;,&quot;fields&quot;:[&quot;Date et heure du relev\u00e9&quot;,&quot;Version du client&quot;,&quot;Serveur de jeu&quot;,&quot;Fuseau du serveur&quot;,&quot;Langue&quot;],&quot;hint&quot;:&quot;D\u00e9j\u00e0 en ville ? Reste en jeu et compl\u00e8te cette fiche au prochain lancement. Les raccourcis indiqu\u00e9s sont ceux du clavier PC par d\u00e9faut.&quot;,&quot;shot&quot;:&quot;Cadre uniquement le nom du serveur et la version du jeu. Masque ton pseudo, ton identifiant de joueur (UID) et toute adresse e-mail.&quot;},{&quot;id&quot;:&quot;reputation&quot;,&quot;area&quot;:&quot;Compte&quot;,&quot;title&quot;:&quot;R\u00e9putation et niveau de crise&quot;,&quot;path&quot;:&quot;\u00c9chap \u2192 Barre sup\u00e9rieure \u2192 Rang de r\u00e9putation \u2192 Vestigia&quot;,&quot;fields&quot;:[&quot;Rang de r\u00e9putation&quot;,&quot;EXP actuelle \/ requise&quot;,&quot;Crise active&quot;,&quot;Plafond personnage et Mobile&quot;,&quot;Prochain test ou verrou&quot;,&quot;Paliers non r\u00e9clam\u00e9s&quot;],&quot;hint&quot;:&quot;Si la jauge est pleine, note le nom du test \u00e0 r\u00e9ussir et les conditions affich\u00e9es.&quot;,&quot;shot&quot;:&quot;Montre le rang, les deux nombres de la jauge d\u2019EXP et la crise active. Ajoute le d\u00e9tail du prochain palier si n\u00e9cessaire.&quot;},{&quot;id&quot;:&quot;vitalite&quot;,&quot;area&quot;:&quot;Compte&quot;,&quot;title&quot;:&quot;Vitalit\u00e9 et prochaine recharge&quot;,&quot;path&quot;:&quot;F2 \u2192 Agenda \u2192 Compteur de vitalit\u00e9&quot;,&quot;fields&quot;:[&quot;Vitalit\u00e9 actuelle \/ plafond&quot;,&quot;Heure exacte du relev\u00e9&quot;,&quot;Temps avant le prochain point&quot;,&quot;Heure de remplissage si affich\u00e9e&quot;],&quot;hint&quot;:&quot;Note l\u2019heure du relev\u00e9. Apr\u00e8s une d\u00e9pense ou une recharge, actualise le compteur avant de terminer le bilan.&quot;,&quot;shot&quot;:&quot;Ouvre le d\u00e9tail de la vitalit\u00e9 et cadre le compteur, son plafond et le temps avant le prochain point.&quot;},{&quot;id&quot;:&quot;courrier&quot;,&quot;area&quot;:&quot;Compte&quot;,&quot;title&quot;:&quot;Courrier de r\u00e9compenses&quot;,&quot;path&quot;:&quot;I \u2192 Courrier \u2192 Liste des messages&quot;,&quot;fields&quot;:[&quot;Cadeaux ou compensations visibles&quot;,&quot;Pi\u00e8ces jointes visibles&quot;,&quot;Date limite&quot;,&quot;\u00c9tat de r\u00e9cup\u00e9ration&quot;],&quot;hint&quot;:&quot;Les cadeaux encore \u00e0 r\u00e9clamer restent hors de ton inventaire. La liste suffit si ouvrir un message le marque comme lu.&quot;,&quot;shot&quot;:&quot;Isole les lignes de r\u00e9compenses du jeu avec les dates d\u2019expiration et les ic\u00f4nes de pi\u00e8ces jointes. Exclus les messages priv\u00e9s.&quot;},{&quot;id&quot;:&quot;traces&quot;,&quot;area&quot;:&quot;Activit\u00e9s&quot;,&quot;title&quot;:&quot;Exploration de la ville&quot;,&quot;path&quot;:&quot;F2 \u2192 Agenda \u2192 Exploration de la ville&quot;,&quot;fields&quot;:[&quot;Traces du jour \/ objectif&quot;,&quot;Coffres ouverts et disponibles&quot;,&quot;T\u00e2ches restantes&quot;,&quot;Traces par t\u00e2che&quot;,&quot;Temps avant renouvellement&quot;],&quot;hint&quot;:&quot;Un palier atteint peut encore avoir son coffre \u00e0 ouvrir. V\u00e9rifie les coches sur les coffres.&quot;,&quot;shot&quot;:&quot;Garde la jauge de Traces, les coffres et le temps restant dans le cadre. Fais d\u00e9filer les t\u00e2ches pour montrer chaque ligne.&quot;},{&quot;id&quot;:&quot;plan&quot;,&quot;area&quot;:&quot;Activit\u00e9s&quot;,&quot;title&quot;:&quot;Plan par \u00e9tapes&quot;,&quot;path&quot;:&quot;K \u2192 Plan par \u00e9tapes \u2192 Phase en cours&quot;,&quot;fields&quot;:[&quot;Phase&quot;,&quot;Objectifs valid\u00e9s \/ total&quot;,&quot;Libell\u00e9s et compteurs incomplets&quot;,&quot;Conditions d\u2019acc\u00e8s&quot;,&quot;R\u00e9compenses en attente&quot;],&quot;hint&quot;:&quot;Pour un d\u00e9fi, recopie le nom de la salle et sa difficult\u00e9. Pour un objectif cumulatif, rel\u00e8ve les deux nombres du compteur.&quot;,&quot;shot&quot;:&quot;Montre le num\u00e9ro de phase, le total des objectifs et les compteurs de chaque ligne incompl\u00e8te.&quot;},{&quot;id&quot;:&quot;evenements&quot;,&quot;area&quot;:&quot;Activit\u00e9s&quot;,&quot;title&quot;:&quot;\u00c9v\u00e9nements et connexions&quot;,&quot;path&quot;:&quot;F1 \u2192 \u00c9v\u00e9nements de la ville \u2192 Calendriers et \u00e9v\u00e9nements actifs&quot;,&quot;fields&quot;:[&quot;Nom et \u00e9ch\u00e9ance de chaque \u00e9v\u00e9nement&quot;,&quot;Jour de connexion atteint&quot;,&quot;Jours d\u00e9j\u00e0 r\u00e9clam\u00e9s&quot;,&quot;Prochains cadeaux&quot;,&quot;Objectifs et pr\u00e9requis&quot;,&quot;Essais d\u00e9j\u00e0 termin\u00e9s&quot;],&quot;hint&quot;:&quot;Pense \u00e0 la deuxi\u00e8me page de \u00ab Deux semaines de d\u00e9duction \u00bb si elle est disponible. Distingue les jours de connexion des cadeaux d\u00e9j\u00e0 r\u00e9clam\u00e9s.&quot;,&quot;shot&quot;:&quot;Capture chaque page des calendriers et chaque \u00e9v\u00e9nement actif avec son nom, son \u00e9ch\u00e9ance et les r\u00e9compenses d\u00e9j\u00e0 obtenues.&quot;},{&quot;id&quot;:&quot;mandat&quot;,&quot;area&quot;:&quot;Activit\u00e9s&quot;,&quot;title&quot;:&quot;Passe et r\u00e9compenses de saison&quot;,&quot;path&quot;:&quot;L \u2192 Mandat de recherche de la v\u00e9rit\u00e9 \u2192 Progression et registres&quot;,&quot;fields&quot;:[&quot;Voies ouvertes&quot;,&quot;Niveau et EXP du passe&quot;,&quot;Plafond hebdomadaire&quot;,&quot;Missions quotidiennes, hebdo et saison&quot;,&quot;R\u00e9compenses \u00e0 retirer&quot;,&quot;S\u00e9lecteur de Mobile au palier 30&quot;,&quot;Fin de saison&quot;],&quot;hint&quot;:&quot;Pour un s\u00e9lecteur de Mobile, v\u00e9rifie dans le sac si la bo\u00eete reste \u00e0 ouvrir. L\u2019acc\u00e8s au palier ne dit pas quel Mobile tu as choisi.&quot;,&quot;shot&quot;:&quot;Cadre le niveau, la jauge d\u2019EXP et les voies du passe, puis chaque registre avec ses missions et son \u00e9ch\u00e9ance.&quot;},{&quot;id&quot;:&quot;epreuves&quot;,&quot;area&quot;:&quot;Activit\u00e9s&quot;,&quot;title&quot;:&quot;Mat\u00e9riaux et co\u00fbt des \u00e9preuves&quot;,&quot;path&quot;:&quot;F2 \u2192 Agenda \u2192 \u00c9preuves de d\u00e9tective \u2192 Aper\u00e7u des r\u00e9compenses&quot;,&quot;fields&quot;:[&quot;\u00c9preuve et identit\u00e9 ou \u00e9l\u00e9ment&quot;,&quot;Difficult\u00e9 maximale ouverte&quot;,&quot;Co\u00fbt par r\u00e9cup\u00e9ration&quot;,&quot;Objet et raret\u00e9 propos\u00e9s&quot;,&quot;Quantit\u00e9 ou plage affich\u00e9e&quot;,&quot;Pr\u00e9requis de la suite&quot;],&quot;hint&quot;:&quot;Compare Routine quotidienne, Ma\u00eetrise de M\u00e9thode, Exploration du Potentiel et Remaniement des Outils. Laisse la quantit\u00e9 vide si seule une ic\u00f4ne appara\u00eet.&quot;,&quot;shot&quot;:&quot;Pour chaque \u00e9preuve accessible, s\u00e9lectionne la difficult\u00e9 vis\u00e9e et cadre son nom, le co\u00fbt en vitalit\u00e9 et le d\u00e9tail des r\u00e9compenses.&quot;},{&quot;id&quot;:&quot;boss&quot;,&quot;area&quot;:&quot;Activit\u00e9s&quot;,&quot;title&quot;:&quot;Comptes rendus d\u2019enqu\u00eate&quot;,&quot;path&quot;:&quot;F2 \u2192 Agenda \u2192 \u00c9preuves de d\u00e9tective \u2192 Comptes rendus d\u2019enqu\u00eate&quot;,&quot;fields&quot;:[&quot;Chances restantes \/ total&quot;,&quot;Boss accessibles&quot;,&quot;Difficult\u00e9s ouvertes&quot;,&quot;Mat\u00e9riaux de chaque boss utile&quot;,&quot;Vitalit\u00e9 par r\u00e9compense&quot;,&quot;Renouvellement&quot;],&quot;hint&quot;:&quot;Lis le libell\u00e9 du compteur pour distinguer les chances restantes de celles d\u00e9j\u00e0 utilis\u00e9es. Compare les mat\u00e9riaux aux besoins des M\u00e9thodes.&quot;,&quot;shot&quot;:&quot;Pour chaque boss, cadre le compteur hebdomadaire, la difficult\u00e9 s\u00e9lectionn\u00e9e, le co\u00fbt et les mat\u00e9riaux propos\u00e9s.&quot;},{&quot;id&quot;:&quot;hilbert&quot;,&quot;area&quot;:&quot;Activit\u00e9s&quot;,&quot;title&quot;:&quot;H\u00f4tel Hilbert&quot;,&quot;path&quot;:&quot;H\u00f4tel Hilbert \u2192 Accueil \u2192 Ailes et r\u00e9compenses&quot;,&quot;fields&quot;:[&quot;M\u00e9rites hebdomadaires \/ plafond&quot;,&quot;Dernier palier r\u00e9clam\u00e9&quot;,&quot;Gloire, adversit\u00e9, modernit\u00e9&quot;,&quot;Difficult\u00e9s finies et ouvertes par aile&quot;,&quot;\u00c9piphanies s\u00e9lectionnables&quot;,&quot;Progression saisonni\u00e8re&quot;,&quot;Prochaine remise \u00e0 z\u00e9ro&quot;],&quot;hint&quot;:&quot;Les m\u00e9rites hebdomadaires et le niveau d\u2019adh\u00e9sion \u00e9voluent s\u00e9par\u00e9ment. Si l\u2019H\u00f4tel est inaccessible, reprends la fiche lors de ta prochaine visite.&quot;,&quot;shot&quot;:&quot;Montre la jauge de m\u00e9rites et les r\u00e9compenses, puis capture chaque aile avec ses difficult\u00e9s termin\u00e9es ou ouvertes.&quot;},{&quot;id&quot;:&quot;projets&quot;,&quot;area&quot;:&quot;Activit\u00e9s&quot;,&quot;title&quot;:&quot;Exp\u00e9rience de pens\u00e9e \u00b7 projets&quot;,&quot;path&quot;:&quot;Exp\u00e9rience de pens\u00e9e \u2192 Projet en cours \u2192 Salles&quot;,&quot;fields&quot;:[&quot;Dernier projet termin\u00e9&quot;,&quot;\u00c9toiles par salle&quot;,&quot;Chronom\u00e8tre et seuils&quot;,&quot;Ennemis et r\u00e9sistances par c\u00f4t\u00e9&quot;,&quot;Limites de puissance et bonus&quot;,&quot;\u00c9quipes affich\u00e9es&quot;,&quot;Temps ou r\u00e9sultats visibles&quot;],&quot;hint&quot;:&quot;Indique s\u00e9par\u00e9ment le temps limite et le temps r\u00e9alis\u00e9. Si plusieurs groupes sont demand\u00e9s, garde leurs r\u00e9sultats distincts.&quot;,&quot;shot&quot;:&quot;Cadre les \u00e9toiles de chaque salle. Pour la premi\u00e8re salle incompl\u00e8te, ajoute les conditions, les ennemis et la formation de chaque c\u00f4t\u00e9.&quot;},{&quot;id&quot;:&quot;cycle&quot;,&quot;area&quot;:&quot;Activit\u00e9s&quot;,&quot;title&quot;:&quot;Exp\u00e9rience de pens\u00e9e \u00b7 cycle&quot;,&quot;path&quot;:&quot;Exp\u00e9rience de pens\u00e9e \u2192 Cycle en cours&quot;,&quot;fields&quot;:[&quot;\u00c9ch\u00e9ance du cycle&quot;,&quot;\u00c9toiles \/ total&quot;,&quot;R\u00e9compenses non r\u00e9clam\u00e9es&quot;,&quot;Premi\u00e8re hypoth\u00e8se incompl\u00e8te&quot;,&quot;Conditions et effets sp\u00e9ciaux&quot;,&quot;Deux groupes et contraintes&quot;],&quot;hint&quot;:&quot;Le cycle renouvelable peut porter le nom \u00ab Brainstorm \u00bb. Compte ses r\u00e9compenses s\u00e9par\u00e9ment de celles des projets permanents.&quot;,&quot;shot&quot;:&quot;Montre le total d\u2019\u00e9toiles et l\u2019\u00e9ch\u00e9ance du cycle, puis les effets et les contraintes de chaque groupe pour la premi\u00e8re hypoth\u00e8se incompl\u00e8te.&quot;},{&quot;id&quot;:&quot;primes&quot;,&quot;area&quot;:&quot;Activit\u00e9s&quot;,&quot;title&quot;:&quot;Avis de recherche&quot;,&quot;path&quot;:&quot;Comit\u00e9 des commissions civiques \u2192 Avis de recherche ou registre des primes&quot;,&quot;fields&quot;:[&quot;Avis ouverts et en cours&quot;,&quot;Difficult\u00e9 ou rang&quot;,&quot;Objectif et cible&quot;,&quot;D\u00e9lai restant&quot;,&quot;R\u00e9compenses disponibles&quot;],&quot;hint&quot;:&quot;V\u00e9rifie le rang sur l\u2019avis lui-m\u00eame. Une mission d\u2019\u00e9v\u00e9nement peut avoir son propre compteur.&quot;,&quot;shot&quot;:&quot;Cadre la liste des avis et leur statut, puis le d\u00e9tail de chaque prime en cours avec la cible, le rang et le d\u00e9lai.&quot;},{&quot;id&quot;:&quot;groupes&quot;,&quot;area&quot;:&quot;Partenaires&quot;,&quot;title&quot;:&quot;\u00c9quipe et collection compl\u00e8te&quot;,&quot;path&quot;:&quot;T \u2192 Partenaires, puis C \u2192 Personnages&quot;,&quot;fields&quot;:[&quot;Quatre places actives&quot;,&quot;Autres groupes enregistr\u00e9s&quot;,&quot;Tous les personnages poss\u00e9d\u00e9s&quot;,&quot;Niveaux et raret\u00e9s&quot;,&quot;\u00c9l\u00e9ment et identit\u00e9&quot;,&quot;Rempla\u00e7ants disponibles&quot;],&quot;hint&quot;:&quot;Commence par ton \u00e9quipe active. S\u00e9pare les personnages obtenus, en essai et verrouill\u00e9s. Sur PC, T ouvre les partenaires et C les personnages.&quot;,&quot;shot&quot;:&quot;Montre chaque formation enregistr\u00e9e, puis fais d\u00e9filer la collection en gardant visibles les portraits, les noms et les niveaux.&quot;},{&quot;id&quot;:&quot;niveaux&quot;,&quot;area&quot;:&quot;Partenaires&quot;,&quot;title&quot;:&quot;Niveau et statistiques&quot;,&quot;path&quot;:&quot;C \u2192 Personnages \u2192 Fiche du personnage \u2192 Niveau et statistiques&quot;,&quot;fields&quot;:[&quot;Nom et niveau \/ plafond&quot;,&quot;EXP actuelle \/ requise&quot;,&quot;Perc\u00e9e de potentiel&quot;,&quot;ATQ, PV, D\u00c9F&quot;,&quot;CRIT, DGT CRIT et charge ultime&quot;,&quot;Bonus \u00e9l\u00e9mentaire et r\u00e9sonance&quot;,&quot;Faiblesse et autres bonus visibles&quot;,&quot;Co\u00fbt du prochain palier&quot;],&quot;hint&quot;:&quot;Conserve les unit\u00e9s et les d\u00e9cimales. Signale les bonus temporaires qui pourraient modifier les valeurs affich\u00e9es.&quot;,&quot;shot&quot;:&quot;Pour chaque partenaire, capture sa fiche de niveau, les statistiques d\u00e9taill\u00e9es et le co\u00fbt de la prochaine perc\u00e9e. Garde son nom visible.&quot;},{&quot;id&quot;:&quot;methodes&quot;,&quot;area&quot;:&quot;Partenaires&quot;,&quot;title&quot;:&quot;M\u00e9thodes et passifs&quot;,&quot;path&quot;:&quot;C \u2192 Personnages \u2192 M\u00e9thodes \u2192 D\u00e9tail des n\u0153uds&quot;,&quot;fields&quot;:[&quot;Basique, comp\u00e9tence, ultime, assaut&quot;,&quot;Niveau de chaque m\u00e9thode&quot;,&quot;Passif appris&quot;,&quot;Bonus de statistiques ouverts&quot;,&quot;Conditions du prochain niveau&quot;,&quot;Mat\u00e9riaux et onces demand\u00e9s&quot;],&quot;hint&quot;:&quot;Distingue les niveaux de base des bonus d\u2019\u00e9quipement. Pense au passif et aux petits n\u0153uds de statistiques.&quot;,&quot;shot&quot;:&quot;Pour chaque partenaire, montre l\u2019arbre des M\u00e9thodes puis chaque n\u0153ud avec son nom, son niveau et le co\u00fbt de la prochaine am\u00e9lioration.&quot;},{&quot;id&quot;:&quot;psyche&quot;,&quot;area&quot;:&quot;Partenaires&quot;,&quot;title&quot;:&quot;Psych\u00e9 et effets conditionnels&quot;,&quot;path&quot;:&quot;C \u2192 Personnages \u2192 Psych\u00e9&quot;,&quot;fields&quot;:[&quot;Rang r\u00e9ellement activ\u00e9&quot;,&quot;N\u0153uds ouverts&quot;,&quot;Caract\u00e9ristiques en r\u00e9serve&quot;,&quot;Bonus actifs&quot;,&quot;Condition du prochain trait&quot;],&quot;hint&quot;:&quot;Un bonus d\u00e9crit sur un n\u0153ud verrouill\u00e9 reste \u00e0 d\u00e9bloquer. S\u00e9pare les effets actifs des traits disponibles en r\u00e9serve.&quot;,&quot;shot&quot;:&quot;Pour chaque partenaire, cadre la Psych\u00e9 compl\u00e8te, le dernier rang activ\u00e9 et le d\u00e9tail du prochain trait.&quot;},{&quot;id&quot;:&quot;mobile&quot;,&quot;area&quot;:&quot;Partenaires&quot;,&quot;title&quot;:&quot;Mobile \u00e9quip\u00e9&quot;,&quot;path&quot;:&quot;C \u2192 Personnages \u2192 Mobile \u2192 Carte \u00e9quip\u00e9e&quot;,&quot;fields&quot;:[&quot;Nom exact et identit\u00e9&quot;,&quot;Raret\u00e9 et harmonisation&quot;,&quot;Niveau, EXP et plafond&quot;,&quot;ATQ, PV et statistique bonus&quot;,&quot;Passif et condition de d\u00e9clenchement&quot;,&quot;Co\u00fbt de la prochaine \u00e9l\u00e9vation&quot;],&quot;hint&quot;:&quot;Garde le nom du porteur et celui du Mobile sur le relev\u00e9. V\u00e9rifie si son identit\u00e9 remplit les conditions du passif.&quot;,&quot;shot&quot;:&quot;Pour chaque partenaire, cadre la carte port\u00e9e avec son titre, son niveau et son harmonisation. Ajoute le passif et le co\u00fbt de la prochaine \u00e9l\u00e9vation.&quot;},{&quot;id&quot;:&quot;outils&quot;,&quot;area&quot;:&quot;Partenaires&quot;,&quot;title&quot;:&quot;Outils par emplacement&quot;,&quot;path&quot;:&quot;C \u2192 Personnages \u2192 \u00c9quipement \u2192 Outils&quot;,&quot;fields&quot;:[&quot;Emplacement et objet&quot;,&quot;Ensemble et nombre de pi\u00e8ces&quot;,&quot;Raret\u00e9 et niveau affich\u00e9s&quot;,&quot;Statistique principale&quot;,&quot;Sous-statistiques et valeurs&quot;,&quot;Bonus d\u2019ensemble actifs&quot;],&quot;hint&quot;:&quot;Note aussi les emplacements vides. Si deux pi\u00e8ces ont le m\u00eame nom, utilise leur emplacement et leurs valeurs pour les distinguer.&quot;,&quot;shot&quot;:&quot;Pour chaque partenaire, montre les emplacements et les bonus d\u2019ensemble, puis la fiche de chaque pi\u00e8ce avec toutes ses statistiques.&quot;},{&quot;id&quot;:&quot;epiphanies&quot;,&quot;area&quot;:&quot;Partenaires&quot;,&quot;title&quot;:&quot;\u00c9piphanie et addendas&quot;,&quot;path&quot;:&quot;C \u2192 Personnages \u2192 \u00c9piphanie \u2192 Perfection et Addenda&quot;,&quot;fields&quot;:[&quot;Titre et raret\u00e9&quot;,&quot;Niveau de perfection&quot;,&quot;Statistiques et effet&quot;,&quot;Addendas actuels et niveaux&quot;,&quot;Copies disponibles&quot;,&quot;Co\u00fbt d\u2019un essai&quot;],&quot;hint&quot;:&quot;Distingue les addendas d\u00e9j\u00e0 appliqu\u00e9s, les copies en r\u00e9serve et les objectifs du Plan par \u00e9tapes.&quot;,&quot;shot&quot;:&quot;Pour chaque partenaire, capture l\u2019\u00c9piphanie \u00e9quip\u00e9e avec son effet, puis les onglets Perfection et Addenda avec les niveaux et les co\u00fbts.&quot;},{&quot;id&quot;:&quot;reacteur&quot;,&quot;area&quot;:&quot;Partenaires&quot;,&quot;title&quot;:&quot;R\u00e9acteur et catalyseurs&quot;,&quot;path&quot;:&quot;C \u2192 Personnages \u2192 R\u00e9acteur \u2192 Catalyseurs&quot;,&quot;fields&quot;:[&quot;Limite et puissance utilis\u00e9e&quot;,&quot;Catalyseurs et emplacements libres&quot;,&quot;Effets et conditions&quot;,&quot;Recettes ou combinaisons visibles&quot;,&quot;Ingr\u00e9dients manquants&quot;],&quot;hint&quot;:&quot;Pr\u00e9cise quels effets profitent au porteur ou \u00e0 ses alli\u00e9s. Garde les conditions d\u2019activation avec chaque bonus.&quot;,&quot;shot&quot;:&quot;Pour chaque partenaire \u00e9quip\u00e9, cadre le r\u00e9acteur, sa puissance utilis\u00e9e et ses emplacements. Ajoute les effets et les recettes des catalyseurs.&quot;},{&quot;id&quot;:&quot;reserves&quot;,&quot;area&quot;:&quot;Inventaire&quot;,&quot;title&quot;:&quot;Monnaies et r\u00e9serves d\u2019EXP&quot;,&quot;path&quot;:&quot;B \u2192 Sac \u2192 Ressources et consommables&quot;,&quot;fields&quot;:[&quot;Onces&quot;,&quot;Tomes d\u2019EXP par volume&quot;,&quot;Marque-pages par raret\u00e9&quot;,&quot;Stabilisants et quantit\u00e9 rendue&quot;,&quot;Consommables temporaires&quot;,&quot;Autres devises et soldes&quot;],&quot;hint&quot;:&quot;Fais d\u00e9filer jusqu\u2019en bas de chaque onglet. Laisse une quantit\u00e9 inconnue vide et r\u00e9serve le z\u00e9ro aux absences v\u00e9rifi\u00e9es.&quot;,&quot;shot&quot;:&quot;Cadre les monnaies en haut du sac, puis chaque page de ressources et de consommables avec les quantit\u00e9s et les raret\u00e9s.&quot;},{&quot;id&quot;:&quot;materiaux&quot;,&quot;area&quot;:&quot;Inventaire&quot;,&quot;title&quot;:&quot;Mat\u00e9riaux et recettes&quot;,&quot;path&quot;:&quot;B \u2192 Sac \u2192 Mat\u00e9riaux, puis \u00c9chap \u2192 Fabrication \u2192 Conversion de mat\u00e9riaux&quot;,&quot;fields&quot;:[&quot;Instincts et grades sup\u00e9rieurs par identit\u00e9&quot;,&quot;Concentr\u00e9s par \u00e9l\u00e9ment et raret\u00e9&quot;,&quot;Mat\u00e9riaux de boss&quot;,&quot;Fils de l\u2019intrigue et solutions&quot;,&quot;Mat\u00e9riaux exc\u00e9dentaires&quot;,&quot;Autres objets par cat\u00e9gorie&quot;,&quot;Taux et co\u00fbts affich\u00e9s&quot;],&quot;hint&quot;:&quot;V\u00e9rifie la raret\u00e9 exacte des mat\u00e9riaux. Une m\u00eame r\u00e9serve peut servir \u00e0 plusieurs recettes, compte-la une seule fois.&quot;,&quot;shot&quot;:&quot;Capture chaque cat\u00e9gorie du sac, puis les recettes utiles avec les ingr\u00e9dients poss\u00e9d\u00e9s, les quantit\u00e9s requises et les co\u00fbts de conversion.&quot;},{&quot;id&quot;:&quot;boites&quot;,&quot;area&quot;:&quot;Inventaire&quot;,&quot;title&quot;:&quot;Caisses, s\u00e9lecteurs et cadeaux&quot;,&quot;path&quot;:&quot;B \u2192 Sac \u2192 Caisses et objets de choix&quot;,&quot;fields&quot;:[&quot;Nom et quantit\u00e9&quot;,&quot;Choix ou tirage al\u00e9atoire&quot;,&quot;Contenu par unit\u00e9 si visible&quot;,&quot;S\u00e9lecteurs de personnage ou Mobile&quot;,&quot;Restrictions et dates limites&quot;],&quot;hint&quot;:&quot;S\u00e9pare les s\u00e9lecteurs des caisses al\u00e9atoires. Le contenu potentiel reste hors du stock disponible.&quot;,&quot;shot&quot;:&quot;Pour chaque type de caisse, cadre son nom, sa quantit\u00e9, sa description et la liste des choix si elle est visible avant ouverture.&quot;},{&quot;id&quot;:&quot;stockgear&quot;,&quot;area&quot;:&quot;Inventaire&quot;,&quot;title&quot;:&quot;\u00c9quipement en r\u00e9serve&quot;,&quot;path&quot;:&quot;B \u2192 Sac ou collection d\u2019\u00e9quipement \u2192 Mobiles, Outils et \u00c9piphanies&quot;,&quot;fields&quot;:[&quot;Nom et nombre de copies&quot;,&quot;Raret\u00e9 et niveau de chaque pi\u00e8ce&quot;,&quot;Harmonisation ou perfection&quot;,&quot;Bonus et statistiques&quot;,&quot;Porteur actuel ou libre&quot;,&quot;Objets prot\u00e9g\u00e9s ou favoris&quot;],&quot;hint&quot;:&quot;Deux objets identiques peuvent avoir des niveaux diff\u00e9rents. \u00c9carte du total en r\u00e9serve les pi\u00e8ces d\u00e9j\u00e0 port\u00e9es par tes partenaires.&quot;,&quot;shot&quot;:&quot;Parcours chaque cat\u00e9gorie et garde les portraits des porteurs visibles. Ajoute les d\u00e9tails de chaque exemplaire disponible en r\u00e9serve.&quot;},{&quot;id&quot;:&quot;quetes&quot;,&quot;area&quot;:&quot;Monde&quot;,&quot;title&quot;:&quot;Qu\u00eates et gains de r\u00e9putation&quot;,&quot;path&quot;:&quot;J \u2192 Missions \u2192 D\u00e9tails des qu\u00eates&quot;,&quot;fields&quot;:[&quot;Chapitre, acte, sc\u00e8ne ou \u00e9pilogue&quot;,&quot;Mission suivie&quot;,&quot;Demandes personnelles&quot;,&quot;Missions annexes et extensions&quot;,&quot;EXP de r\u00e9putation et cristaux par qu\u00eate&quot;,&quot;Blocage et prochaine \u00e9tape&quot;],&quot;hint&quot;:&quot;Distingue l\u2019EXP de r\u00e9putation des cristaux. Les hauts faits peuvent confirmer les qu\u00eates termin\u00e9es qui ont quitt\u00e9 le journal.&quot;,&quot;shot&quot;:&quot;Montre les qu\u00eates de chaque cat\u00e9gorie et leur statut. Pour les missions restantes, cadre l\u2019objectif, les conditions d\u2019acc\u00e8s et les r\u00e9compenses.&quot;},{&quot;id&quot;:&quot;quartiers&quot;,&quot;area&quot;:&quot;Monde&quot;,&quot;title&quot;:&quot;Carte et exploration par quartier&quot;,&quot;path&quot;:&quot;M \u2192 Carte \u2192 Quartier \u2192 Progression d\u2019exploration&quot;,&quot;fields&quot;:[&quot;Nom du quartier et pourcentage&quot;,&quot;Paliers r\u00e9cup\u00e9r\u00e9s et suivants&quot;,&quot;Balises Cognito&quot;,&quot;Coffres, \u00e9nigmes et incidents&quot;,&quot;Colis et nettoyages&quot;,&quot;Autres cat\u00e9gories restantes&quot;],&quot;hint&quot;:&quot;Conserve les d\u00e9cimales de la carte. Pour les coffres et les \u00e9nigmes, rel\u00e8ve les d\u00e9comptes du quartier plut\u00f4t que de compter les ic\u00f4nes.&quot;,&quot;shot&quot;:&quot;Pour chaque quartier accessible, capture son nom, le pourcentage d\u2019exploration, les paliers et la liste compl\u00e8te des compteurs.&quot;},{&quot;id&quot;:&quot;ville&quot;,&quot;area&quot;:&quot;Monde&quot;,&quot;title&quot;:&quot;Affaires urbaines et loisirs&quot;,&quot;path&quot;:&quot;\u00c9chap \u2192 Affaires urbaines \u2192 Popularit\u00e9, propri\u00e9t\u00e9s et loisirs&quot;,&quot;fields&quot;:[&quot;Popularit\u00e9 et prochain palier&quot;,&quot;Pi\u00e8ces anciennes et actions&quot;,&quot;Temps libre restant&quot;,&quot;Propri\u00e9t\u00e9s, niveaux, revenus et plafonds&quot;,&quot;Caf\u00e9, Duel \u00e9carlate et autres activit\u00e9s&quot;,&quot;Montures et talents accessibles&quot;],&quot;hint&quot;:&quot;La popularit\u00e9 et la r\u00e9putation ont chacune leur jauge. Pour les commerces, distingue les revenus en attente du solde disponible.&quot;,&quot;shot&quot;:&quot;Montre la popularit\u00e9 et le temps libre, puis les revenus de chaque propri\u00e9t\u00e9 et les paliers des activit\u00e9s de loisir.&quot;},{&quot;id&quot;:&quot;collection&quot;,&quot;area&quot;:&quot;Monde&quot;,&quot;title&quot;:&quot;Confiance, collections et hauts faits&quot;,&quot;path&quot;:&quot;Menu \u2192 Connaissances, puis Collections et Hauts faits&quot;,&quot;fields&quot;:[&quot;Confiance et cadeaux par partenaire&quot;,&quot;R\u00e9compenses de confiance en attente&quot;,&quot;Collections incompl\u00e8tes&quot;,&quot;Hauts faits proches du seuil&quot;,&quot;Cristaux r\u00e9cup\u00e9rables&quot;],&quot;hint&quot;:&quot;Rep\u00e8re les objectifs presque termin\u00e9s et ceux dont il reste \u00e0 r\u00e9clamer les r\u00e9compenses. Une coche ou une date aide \u00e0 confirmer un objectif atteint.&quot;,&quot;shot&quot;:&quot;Capture la confiance et les cadeaux de chaque partenaire, puis les collections et les hauts faits par cat\u00e9gorie avec leurs compteurs.&quot;},{&quot;id&quot;:&quot;limite&quot;,&quot;area&quot;:&quot;R\u00e9v\u00e9lations&quot;,&quot;title&quot;:&quot;Personnage limit\u00e9&quot;,&quot;path&quot;:&quot;F3 \u2192 R\u00e9v\u00e9lation \u2192 R\u00e9pertoire limit\u00e9 \u2192 D\u00e9tails et historique&quot;,&quot;fields&quot;:[&quot;Vedette et \u00e9ch\u00e9ance serveur&quot;,&quot;Balles de jugement&quot;,&quot;Cristaux de r\u00e9acteur&quot;,&quot;Garantie restante affich\u00e9e&quot;,&quot;Derni\u00e8re vedette obtenue&quot;,&quot;Tirages depuis cette vedette&quot;],&quot;hint&quot;:&quot;La garantie de la vedette et celle du prochain 5\u2605 peuvent diff\u00e9rer. Signale les pages manquantes si l\u2019historique est incomplet.&quot;,&quot;shot&quot;:&quot;Cadre la vedette, la fin de la banni\u00e8re, les balles et la garantie. Ajoute les pages d\u2019historique jusqu\u2019au dernier personnage vedette obtenu.&quot;},{&quot;id&quot;:&quot;monologue&quot;,&quot;area&quot;:&quot;R\u00e9v\u00e9lations&quot;,&quot;title&quot;:&quot;Mobile limit\u00e9&quot;,&quot;path&quot;:&quot;F3 \u2192 R\u00e9v\u00e9lation \u2192 Monologue limit\u00e9 \u2192 D\u00e9tails et historique&quot;,&quot;fields&quot;:[&quot;Mobile \u00e0 l\u2019affiche et \u00e9ch\u00e9ance&quot;,&quot;Balles de d\u00e9duction&quot;,&quot;Tirages restants \u00e0 l\u2019\u00e9cran&quot;,&quot;Dernier Mobile limit\u00e9 obtenu&quot;,&quot;Tirages d\u00e9j\u00e0 faits depuis&quot;,&quot;Historique complet ou partiel&quot;],&quot;hint&quot;:&quot;Rel\u00e8ve s\u00e9par\u00e9ment les tirages d\u00e9j\u00e0 faits et les tirages restants. Utilise uniquement l\u2019historique de cette banni\u00e8re de Mobiles.&quot;,&quot;shot&quot;:&quot;Cadre le Mobile limit\u00e9, l\u2019\u00e9ch\u00e9ance, les balles de d\u00e9duction et le compteur. Ajoute l\u2019historique jusqu\u2019au dernier Mobile limit\u00e9 obtenu.&quot;},{&quot;id&quot;:&quot;standard&quot;,&quot;area&quot;:&quot;R\u00e9v\u00e9lations&quot;,&quot;title&quot;:&quot;Banni\u00e8res permanentes et d\u00e9butant&quot;,&quot;path&quot;:&quot;F3 \u2192 R\u00e9v\u00e9lation \u2192 D\u00e9butant, R\u00e9pertoire standard et Monologue standard&quot;,&quot;fields&quot;:[&quot;Balles de simulation totales&quot;,&quot;Banni\u00e8re d\u00e9butant encore visible&quot;,&quot;Remise et tirages accessibles&quot;,&quot;Compteur de personnages standard&quot;,&quot;Compteur de Mobiles standard&quot;,&quot;Dernier 5\u2605 de chaque s\u00e9rie&quot;],&quot;hint&quot;:&quot;Plusieurs banni\u00e8res peuvent partager le m\u00eame stock de balles de simulation. Compte ce stock une seule fois.&quot;,&quot;shot&quot;:&quot;Pour chaque banni\u00e8re disponible, montre son nom, ses balles et ses compteurs. Ajoute les pages de chaque historique jusqu\u2019au dernier 5\u2605.&quot;},{&quot;id&quot;:&quot;boutique&quot;,&quot;area&quot;:&quot;R\u00e9v\u00e9lations&quot;,&quot;title&quot;:&quot;Boutique et soldes \u00e9changeables&quot;,&quot;path&quot;:&quot;F5 \u2192 Boutique \u2192 \u00c9changes et offres&quot;,&quot;fields&quot;:[&quot;Grains et \u00e9clats spirituels s\u00e9par\u00e9s&quot;,&quot;Pierres philosophales&quot;,&quot;Co\u00fbt et stock de chaque balle&quot;,&quot;Limites et renouvellements&quot;,&quot;Jours restants des offres actives&quot;,&quot;Prix local et contenu si utile&quot;],&quot;hint&quot;:&quot;S\u00e9pare les devises disponibles des gains \u00e0 venir. Les aper\u00e7us suffisent pour relever les offres sans ouvrir un \u00e9cran de paiement.&quot;,&quot;shot&quot;:&quot;Cadre les soldes, les limites et le renouvellement de chaque onglet d\u2019\u00e9change. Exclus toute information de facturation ou de paiement.&quot;}]</div>
+  </main>
+  <footer class="wrap">Argentia <span>✦</span> Carnet de fans indépendant de Silver Palace</footer>
+  <dialog id="editor" aria-labelledby="edit-title">
+  <div class="modal-head">
+    <div><p class="label" id="edit-area"></p><h2 id="edit-title"></h2></div>
+    <button class="square" data-close aria-label="Fermer la fiche">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#x"/></svg>
+</button>
+  </div>
+  <div class="modal-body">
+    <p id="edit-path"></p>
+    <p class="instructions" id="shot"></p>
+    <div id="drop">
+      <input id="photos" type="file" multiple accept="image/png,image/jpeg,image/webp" hidden>
+      <button id="choose" type="button">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#image-plus"/></svg>
+Ajouter des captures</button>
+      <small>Glisser ou coller (Ctrl + V) · PNG, JPG, WebP · 12 Mio par image</small>
+    </div>
+    <p class="privacy">Masque ton UID, tes messages et tes coordonnées avant d’ajouter une image.</p>
+    <div id="gallery"></div>
+    <details class="hint"><summary>Conseil pour ce relevé</summary><p id="hint"></p></details>
+    <details id="more-fields">
+    <summary>Ajouter des informations <span>Facultatif</span></summary>
+    <p class="helper">Seules les valeurs que tu souhaites retrouver en texte sont à saisir. Les images restent consultables dans ton bilan.</p>
+    <div class="fields"></div>
+    <label class="notes">Notes<textarea name="notes" rows="2" maxlength="10000" placeholder="Ce qu’il reste à vérifier…"></textarea></label>
+    </details>
+  </div>
+  <div class="modal-foot">
+    <p id="edit-message" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" class="secondary" data-save>Enregistrer</button>
+      <button type="button" class="primary" data-complete>  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#check"/></svg>
+Valider la fiche</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="preview" aria-label="Aperçu de la capture">
+  <button class="square" data-close aria-label="Fermer l’aperçu">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#x"/></svg>
+</button>
+  <img alt="Capture agrandie">
+  <div class="preview-bar">
+    <button type="button" id="previous-image" aria-label="Capture précédente">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#arrow-left"/></svg>
+</button>
+    <span id="preview-position"></span>
+    <button type="button" id="next-image" aria-label="Capture suivante">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#arrow-right"/></svg>
+</button>
+  </div>
+</dialog>
+<dialog id="confirm-action" class="small-modal" aria-labelledby="confirm-title">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-text"></p>
+  <div class="actions"><button type="button" class="secondary" data-close autofocus>Annuler</button><button type="button" class="primary" data-confirm>Confirmer</button></div>
+</dialog>
+<dialog id="guide" class="small-modal" aria-labelledby="help-title">
+  <div class="heading-row"><h2 id="help-title">Mode d’emploi</h2><button class="square" data-close aria-label="Fermer l’aide">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#x"/></svg>
+</button></div>
+  <ol>
+    <li><b>Tu as déjà des captures ?</b> Sélectionne tout le lot avec « Importer mes captures ». Tu peux aussi déposer les fichiers sur le carnet ou coller une image. Les copies volumineuses sont allégées. Garde tes originaux.</li>
+    <li><b>Tu débutes ?</b> Sur l’accueil, clique sur « Guide en 3 captures » ou sélectionne directement une rubrique pour explorer ses fiches. Une vue de ta réputation, de ton équipe et de l’agenda suffit pour démarrer. Les autres écrans sont facultatifs.</li>
+    <li><b>Retrouve tes captures</b> dans « Mon bilan ». Tu peux les regrouper par fiche dans le carnet. Le classement et les valeurs écrites sont facultatifs. Les images ne sont pas transcrites automatiquement.</li>
+    <li><b>Pour les prochains relevés</b>, ajoute seulement ce qui a changé. La copie de texte et l’impression du bilan excluent les images. Masque les informations privées.</li>
+  </ol>
+  <p>Le stockage est propre au navigateur. Exporte régulièrement une copie privée dans Sauvegardes.</p>
+</dialog>
+  <div class="toast" id="toast" role="status" hidden>
+    <span class="seal" aria-hidden="true">  <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#check"/></svg>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="toast-text"></span>
+  </div>
+</body>
+</html>
