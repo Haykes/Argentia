@@ -1,6 +1,6 @@
 # Argentia · Silver Palace
 
-[**Ouvrir Argentia**](https://haykes.github.io/Argentia/) · [Guide de démarrage](#découvrir-laccueil) · [Installation Docker](#essayer-avec-docker) · [Vérifications](#vérifications)
+[**Ouvrir Argentia**](https://haykes.github.io/Argentia/) · [Guide de démarrage](#découvrir-laccueil) · [Installation Docker](#essayer-avec-docker) · [Vérifications](https://github.com/Haykes/Argentia/actions/workflows/checks.yml)
 
 Argentia est un carnet de captures en français pour les joueurs de Silver Palace. Importe tes images en une seule fois ou laisse-toi guider par trois fiches. Tu peux consulter ton bilan sans inscription, sans classement et sans rien saisir.
 
@@ -99,9 +99,7 @@ docker build --target pages --output type=local,dest=dist .
 
 Utilise un serveur HTTP pour consulter le résultat. Les modules ne doivent pas être ouverts par double-clic en mode fichier. N’inclus aucun carnet sauvegardé, relevé, fichier de connexion ou capture personnelle dans le dépôt. Privilégie une origine dédiée, car les applications de même origine peuvent accéder au même stockage navigateur.
 
-Le site en ligne est servi depuis la racine de la branche [`gh-pages`](https://github.com/Haykes/Argentia/tree/gh-pages). Après les vérifications, publie uniquement le contenu du dossier `dist` sur cette branche, en conservant le fichier `.nojekyll`. Les sources Symfony et les tests restent sur `main`.
-
-Le workflow [Vérifications](https://github.com/Haykes/Argentia/actions/workflows/checks.yml) teste le service Docker et le site statique. Le déploiement reste indépendant. Pour passer à un déploiement manuel par GitHub Actions, installe le modèle [`automation/pages.yml`](automation/pages.yml) dans `.github/workflows/`, choisis **Settings → Pages → GitHub Actions**, puis lance **Publier le carnet sur Pages**.
+Le workflow **Vérifications** exécute les tests sur les deux versions. Le workflow **Publier le carnet sur Pages** est manuel. Après validation du dépôt, sélectionne **Settings → Pages → GitHub Actions** puis lance ce workflow depuis **Actions** pour publier. Une modification du code seule ne lance aucun déploiement.
 
 ## Crédits
 
