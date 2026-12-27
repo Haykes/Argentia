@@ -101,7 +101,7 @@ Utilise un serveur HTTP pour consulter le résultat. Les modules ne doivent pas 
 
 Le site en ligne est servi depuis la racine de la branche [`gh-pages`](https://github.com/Haykes/Argentia/tree/gh-pages). Après les vérifications, publie uniquement le contenu du dossier `dist` sur cette branche, en conservant le fichier `.nojekyll`. Les sources Symfony et les tests restent sur `main`.
 
-Le dossier [`automation/`](automation/) propose deux modèles facultatifs pour GitHub Actions. Pour automatiser les vérifications, installe `checks.yml` dans `.github/workflows/`. Pour passer à un déploiement manuel par Actions, installe aussi `pages.yml`, choisis **Settings → Pages → GitHub Actions**, puis lance **Publier le carnet sur Pages**. Ce changement de méthode est facultatif.
+Le workflow [Vérifications](https://github.com/Haykes/Argentia/actions/workflows/checks.yml) teste le service Docker et le site statique. Le déploiement reste indépendant. Pour passer à un déploiement manuel par GitHub Actions, installe le modèle [`automation/pages.yml`](automation/pages.yml) dans `.github/workflows/`, choisis **Settings → Pages → GitHub Actions**, puis lance **Publier le carnet sur Pages**.
 
 ## Crédits
 
