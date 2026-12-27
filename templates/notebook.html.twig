@@ -1,0 +1,161 @@
+{% import 'components.html.twig' as ui %}
+{% set families = {'Compte':'user-round','Activités':'calendar-days','Partenaires':'users-round','Inventaire':'backpack','Monde':'map','Révélations':'sparkles'} %}
+{% set symbols = {
+    session:'globe', reputation:'medal', vitalite:'zap', courrier:'mail',
+    traces:'compass', plan:'list-checks', evenements:'gift', mandat:'scroll-text',
+    epreuves:'swords', boss:'skull', hilbert:'hotel', projets:'target', cycle:'orbit',
+    primes:'scroll-text', groupes:'users-round', niveaux:'chart-column-increasing',
+    methodes:'network', psyche:'brain', mobile:'smartphone', outils:'wrench',
+    epiphanies:'flame', reacteur:'cpu', reserves:'coins', materiaux:'boxes',
+    boites:'package-open', stockgear:'shield', quetes:'notebook-pen', quartiers:'map-pinned',
+    ville:'building-2', collection:'trophy', limite:'crown', monologue:'mic-vocal',
+    standard:'clapperboard', boutique:'shopping-bag'
+} %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122235">
+  <meta name="description" content="Le carnet de captures de Silver Palace. Garde tes captures et compose ton bilan de progression sur cet appareil.">
+  <title>Argentia · Carnet de captures — Silver Palace</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/crest.svg">
+  <link rel="preload" href="./assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/app.css">
+  <link rel="stylesheet" href="./assets/import.css">
+  <link rel="stylesheet" href="./assets/home.css">
+  <link rel="stylesheet" href="./assets/paper.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <button class="skip" type="button">Aller au contenu</button>
+  <header class="masthead">
+    <div class="wrap top">
+      <a class="brand" href="#accueil"><img src="./assets/crest.svg" alt="" width="42" height="42">Argentia</a>
+      <nav aria-label="Navigation principale">
+        <a href="#accueil" aria-current="page">{{ ui.icon('compass') }}Accueil</a>
+        <a href="#carnet">{{ ui.icon('book-open') }}Carnet</a>
+        <a href="#bilan">{{ ui.icon('chart-column') }}Mon bilan</a>
+        <a href="#sauvegardes">{{ ui.icon('archive') }}Sauvegardes</a>
+      </nav>
+      <div class="top-tools">
+        <button id="motion" type="button" aria-label="Animations" aria-pressed="false" title="Animations">{{ ui.icon('sparkles') }}</button>
+        <button id="help" aria-label="Mode d’emploi" class="help">{{ ui.icon('circle-help') }}<span>Mode d’emploi</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <noscript>Active JavaScript pour compléter les fiches et enregistrer les captures sur cet appareil.</noscript>
+    <div id="warning" class="notice" role="alert" hidden></div>
+    <section id="notebook" class="landing simple" aria-labelledby="heading">
+      <div class="hero">
+        <div class="stardust" aria-hidden="true">{% for i in 1..10 %}<i></i>{% endfor %}</div>
+        <div class="hero-copy">
+          {{ ui.heading('Silver Palace') }}
+          <h1 id="heading">Carnet d’enquête</h1>
+          <p id="hero-text">Rassemble tes captures et suis ta progression dans Silver Palace, sans rien saisir.</p>
+          <div class="hero-actions">
+            <button type="button" class="primary" id="import-photos" disabled>{{ ui.icon('image-plus') }}<span>Importer<span class="label-tail"> mes captures</span></span></button>
+            <a id="quick-guide" href="#carnet">{{ ui.icon('book-open') }}<span>Guide en 3 captures</span></a>
+            <button type="button" class="print-list" id="print-list" hidden>{{ ui.icon('printer') }}Imprimer la liste</button>
+          </div>
+          <input type="file" id="batch-input" hidden multiple accept="image/png,image/jpeg,image/webp">
+        </div>
+      </div>
+      {% include 'paper.html.twig' %}
+      {% include 'inbox.html.twig' %}
+      {% include 'home.html.twig' %}
+      <div class="workspace" id="workspace" data-route="carnet" hidden>
+        <aside>
+          <div class="panel side">
+            <div class="progress-label"><h2>Progression</h2><strong id="percent">0 %</strong></div>
+            <progress id="progress" max="{{ screens|length }}" value="0" aria-label="Fiches validées"></progress>
+            <span id="counts">0 sur {{ screens|length }} fiches validées</span>
+            <div class="rule"></div>
+            <h3 class="label">Parcours</h3>
+            <div class="categories" role="group" aria-label="Catégories">
+            <button id="quick" aria-pressed="true">{{ ui.icon('sparkles') }}L’essentiel<span>3</span></button>
+              <button data-area="" aria-pressed="false">{{ ui.icon('layout-grid') }}Toutes les fiches<span>{{ screens|length }}</span></button>
+              <h3 class="label">Par catégorie</h3>
+              {% for area, group in areas %}
+                <button data-area="{{ area }}" aria-pressed="false">{{ ui.icon(families[area]) }}{{ area }}<span>{{ group|length }}</span></button>
+              {% endfor %}
+            </div>
+          </div>
+          <p class="private">{{ ui.icon('lock-keyhole') }}<span>Tes données restent dans ce navigateur.</span></p>
+        </aside>
+        <div class="checklist">
+          <div class="filters">
+            <label class="control">{{ ui.icon('search') }}<input type="search" id="search" aria-label="Rechercher une fiche" placeholder="Rechercher une fiche…" autocomplete="off"></label>
+            <label class="control select">{{ ui.icon('list-filter') }}<select id="status" aria-label="Filtrer par statut">
+              <option value="all">Tous les statuts</option><option value="empty">À faire</option>
+              <option value="started">En cours</option><option value="done">Validées</option>
+            </select>{{ ui.icon('chevron-down') }}</label>
+          </div>
+          <p id="results" class="sr" role="status"></p>
+          <section id="basics" class="group" hidden>
+            <div class="section-title"><h2>L’essentiel</h2><span class="fraction"></span><span class="line"></span></div>
+            <div id="quick-rows" class="rows"></div>
+            <div class="quick-actions">
+              <button id="start" type="button" class="secondary"><span>Commencer</span>{{ ui.icon('arrow-right') }}</button>
+              <button type="button" id="all-screens">Voir les 34 fiches</button>
+            </div>
+          </section>
+          {% for area, group in areas %}
+            <section class="group" data-group="{{ area }}">
+              <div class="section-title"><h2>{{ area }}</h2><span class="fraction">0 / {{ group|length }}</span><span class="line"></span></div>
+              <div class="rows">
+                {% for screen in group %}
+                  <button type="button" class="row" data-screen="{{ screen.id }}" data-state="empty" aria-haspopup="dialog">
+                    <span class="emblem">{{ ui.icon(symbols[screen.id]) }}</span>
+                    <span class="row-copy"><strong>{{ screen.title }}</strong>
+                    <span class="path">{% for part in screen.path|split(' → ') %}{{ part }}{% if not loop.last %} <span aria-hidden="true">›</span> {% endif %}{% endfor %}</span></span>
+                    <span class="badge">À faire</span>{{ ui.icon('chevron-right','next') }}
+                  </button>
+                {% endfor %}
+              </div>
+            </section>
+          {% endfor %}
+          <div class="empty panel" id="no-results" hidden>
+            {{ ui.icon('search-x') }}<h2>Aucune fiche trouvée</h2>
+            <button type="button" class="secondary" id="unfilter">Effacer les filtres</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="summary" data-route="bilan" hidden aria-labelledby="recap-title">
+      {{ ui.heading('Silver Palace') }}
+      <div class="heading-row">
+        <h1 id="recap-title">Mon bilan</h1>
+        <div class="actions">
+          <button class="secondary" id="copy">{{ ui.icon('clipboard-copy') }}Copier le texte</button>
+          <button class="primary" id="print">{{ ui.icon('printer') }}Imprimer / PDF</button>
+        </div>
+      </div>
+      <p class="lead" id="summary-caption"></p>
+      <div id="summary-photos" class="panel" hidden></div>
+      <div id="summary-content"></div>
+    </section>
+    <section id="backups" data-route="sauvegardes" hidden aria-labelledby="backup-title">
+      {{ ui.heading('Silver Palace') }}
+      <h1 id="backup-title">Sauvegardes</h1>
+      <p class="lead">Les fiches et les captures restent dans ce navigateur. Télécharge une copie avant d’effacer les données du site ou de changer d’appareil.</p>
+      <p class="notice" id="size"></p>
+      <div class="backup-grid">
+        <article class="panel">{{ ui.icon('file-down') }}<h2>Exporter le carnet</h2><p>Tes fiches et tes captures sont réunies dans un seul fichier. Au-delà de 32 Mio d’images, le format .argentia remplace automatiquement le JSON.</p><label class="photo-option"><input id="include-images" type="checkbox" checked> Inclure les images dans la sauvegarde</label><button class="primary" data-export>{{ ui.icon('download') }}Télécharger ma copie</button></article>
+        <article class="panel">{{ ui.icon('file-up') }}<h2>Restaurer une copie</h2><p>Choisis une copie .argentia (2 Gio maximum) ou JSON (256 Mio maximum). Pour l’ancien carnet, seuls les champs des fiches de relevé et leurs notes seront repris.</p><input type="file" id="import-backup" accept=".json,.argentia,application/json" hidden><button class="secondary" id="pick-backup">{{ ui.icon('upload') }}Choisir un fichier</button></article>
+        <article class="panel reset"><div><h2>Effacer le carnet local</h2><p>Supprime toutes les fiches et captures enregistrées dans ce navigateur.</p></div><button class="secondary danger" id="clear">{{ ui.icon('trash-2') }}Tout effacer</button></article>
+      </div>
+      <p id="backup-message" role="status"></p>
+    </section>
+    <div id="catalog" hidden>{{ screens|json_encode }}</div>
+  </main>
+  <footer class="wrap">Argentia <span>✦</span> Carnet de fans indépendant de Silver Palace</footer>
+  {% include 'dialogs.html.twig' %}
+  <div class="toast" id="toast" role="status" hidden>
+    <span class="seal" aria-hidden="true">{{ ui.icon('check') }}{% for i in 1..8 %}<i></i>{% endfor %}</span><span id="toast-text"></span>
+  </div>
+</body>
+</html>

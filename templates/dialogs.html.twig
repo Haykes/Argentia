@@ -1,0 +1,56 @@
+{% import 'components.html.twig' as ui %}
+<dialog id="editor" aria-labelledby="edit-title">
+  <div class="modal-head">
+    <div><p class="label" id="edit-area"></p><h2 id="edit-title"></h2></div>
+    <button class="square" data-close aria-label="Fermer la fiche">{{ ui.icon('x') }}</button>
+  </div>
+  <div class="modal-body">
+    <p id="edit-path"></p>
+    <p class="instructions" id="shot"></p>
+    <div id="drop">
+      <input id="photos" type="file" multiple accept="image/png,image/jpeg,image/webp" hidden>
+      <button id="choose" type="button">{{ ui.icon('image-plus') }}Ajouter des captures</button>
+      <small>Glisser ou coller (Ctrl + V) · PNG, JPG, WebP · 12 Mio par image</small>
+    </div>
+    <p class="privacy">Masque ton UID, tes messages et tes coordonnées avant d’ajouter une image.</p>
+    <div id="gallery"></div>
+    <details class="hint"><summary>Conseil pour ce relevé</summary><p id="hint"></p></details>
+    <details id="more-fields">
+    <summary>Ajouter des informations <span>Facultatif</span></summary>
+    <p class="helper">Seules les valeurs que tu souhaites retrouver en texte sont à saisir. Les images restent consultables dans ton bilan.</p>
+    <div class="fields"></div>
+    <label class="notes">Notes<textarea name="notes" rows="2" maxlength="10000" placeholder="Ce qu’il reste à vérifier…"></textarea></label>
+    </details>
+  </div>
+  <div class="modal-foot">
+    <p id="edit-message" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" class="secondary" data-save>Enregistrer</button>
+      <button type="button" class="primary" data-complete>{{ ui.icon('check') }}Valider la fiche</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="preview" aria-label="Aperçu de la capture">
+  <button class="square" data-close aria-label="Fermer l’aperçu">{{ ui.icon('x') }}</button>
+  <img alt="Capture agrandie">
+  <div class="preview-bar">
+    <button type="button" id="previous-image" aria-label="Capture précédente">{{ ui.icon('arrow-left') }}</button>
+    <span id="preview-position"></span>
+    <button type="button" id="next-image" aria-label="Capture suivante">{{ ui.icon('arrow-right') }}</button>
+  </div>
+</dialog>
+<dialog id="confirm-action" class="small-modal" aria-labelledby="confirm-title">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-text"></p>
+  <div class="actions"><button type="button" class="secondary" data-close autofocus>Annuler</button><button type="button" class="primary" data-confirm>Confirmer</button></div>
+</dialog>
+<dialog id="guide" class="small-modal" aria-labelledby="help-title">
+  <div class="heading-row"><h2 id="help-title">Mode d’emploi</h2><button class="square" data-close aria-label="Fermer l’aide">{{ ui.icon('x') }}</button></div>
+  <ol>
+    <li><b>Tu as déjà des captures ?</b> Sélectionne tout le lot avec « Importer mes captures ». Tu peux aussi déposer les fichiers sur le carnet ou coller une image. Les copies volumineuses sont allégées. Garde tes originaux.</li>
+    <li><b>Tu débutes ?</b> Sur l’accueil, clique sur « Guide en 3 captures » ou sélectionne directement une rubrique pour explorer ses fiches. Une vue de ta réputation, de ton équipe et de l’agenda suffit pour démarrer. Les autres écrans sont facultatifs.</li>
+    <li><b>Retrouve tes captures</b> dans « Mon bilan ». Tu peux les regrouper par fiche dans le carnet. Le classement et les valeurs écrites sont facultatifs. Les images ne sont pas transcrites automatiquement.</li>
+    <li><b>Pour les prochains relevés</b>, ajoute seulement ce qui a changé. La copie de texte et l’impression du bilan excluent les images. Masque les informations privées.</li>
+  </ol>
+  <p>Le stockage est propre au navigateur. Exporte régulièrement une copie privée dans Sauvegardes.</p>
+</dialog>

@@ -1,0 +1,15 @@
+{
+  "name": "argentia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "format:check": "prettier --check \"public/assets/*.{js,css}\" \"tests/**/*.{js,mjs}\" playwright.config.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}

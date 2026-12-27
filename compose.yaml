@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+      target: web
+    ports:
+      - "127.0.0.1:${ARGENTIA_PORT:-8088}:8080"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8080/') === false ? 1 : 0);"]
+      interval: 30s
+      timeout: 5s
+      start_period: 4s
+      retries: 3
+  check:
+    profiles: [tools]
+    build:
+      context: .
+      target: check
+    command: ["sh", "-ec", "vendor/bin/phpunit && vendor/bin/phpstan analyse --no-progress && php bin/console lint:container && php bin/console lint:twig templates"]

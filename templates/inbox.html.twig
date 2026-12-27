@@ -1,0 +1,34 @@
+{% import 'components.html.twig' as ui %}
+<p class="notice" id="import-report" role="status" hidden></p>
+<section class="panel inbox" id="inbox" data-count="0" aria-labelledby="inbox-title" hidden>
+  <div class="heading-row">
+    <h2 id="inbox-title">Mes captures <span class="fraction"></span></h2>
+    <div class="actions">
+      <button type="button" class="secondary" id="organize" aria-expanded="false" aria-controls="sorting">Classer ou retirer</button>
+      <a class="primary" href="#bilan">Voir mon bilan {{ ui.icon('arrow-right') }}</a>
+    </div>
+  </div>
+  <p class="helper">Ces images figurent déjà dans ton bilan. Tu peux les regrouper par fiche si tu le souhaites.</p>
+  <div id="sorting" hidden>
+    <label><input type="checkbox" id="check-all"> Tout sélectionner</label>
+    <select id="target-screen" aria-label="Fiche de destination">
+      <option value="">Choisir une fiche</option>
+      {% for area, group in areas %}
+        <optgroup label="{{ area }}">
+          {% for item in group %}<option value="{{ item.id }}">{{ item.title }}</option>{% endfor %}
+        </optgroup>
+      {% endfor %}
+    </select>
+    <button class="primary" type="button" id="move" disabled>Classer</button>
+    <button class="secondary danger" type="button" id="remove-photos" disabled>{{ ui.icon('trash-2') }}Retirer</button>
+  </div>
+  <div id="inbox-grid" class="thumbnails"></div>
+  <button id="show-all" type="button" class="text-action" hidden></button>
+</section>
+<dialog id="batch-progress" class="small-modal" aria-labelledby="batch-title">
+  <h2 id="batch-title">Import des captures</h2>
+  <p role="status" id="batch-count"></p>
+  <progress id="batch-bar" value="0" max="1" aria-label="Images vérifiées"></progress>
+  <p>Les copies volumineuses sont allégées sur cet appareil. Tes fichiers d’origine restent intacts.</p>
+  <div class="actions"><button type="button" class="secondary" id="cancel-batch" data-close>Annuler</button></div>
+</dialog>

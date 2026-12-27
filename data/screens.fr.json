@@ -1,0 +1,540 @@
+[
+  {
+    "id": "session",
+    "area": "Compte",
+    "title": "Version et serveur",
+    "path": "Écran de titre → Choix du serveur",
+    "fields": [
+      "Date et heure du relevé",
+      "Version du client",
+      "Serveur de jeu",
+      "Fuseau du serveur",
+      "Langue"
+    ],
+    "hint": "Déjà en ville ? Reste en jeu et complète cette fiche au prochain lancement. Les raccourcis indiqués sont ceux du clavier PC par défaut.",
+    "shot": "Cadre uniquement le nom du serveur et la version du jeu. Masque ton pseudo, ton identifiant de joueur (UID) et toute adresse e-mail."
+  },
+  {
+    "id": "reputation",
+    "area": "Compte",
+    "title": "Réputation et niveau de crise",
+    "path": "Échap → Barre supérieure → Rang de réputation → Vestigia",
+    "fields": [
+      "Rang de réputation",
+      "EXP actuelle / requise",
+      "Crise active",
+      "Plafond personnage et Mobile",
+      "Prochain test ou verrou",
+      "Paliers non réclamés"
+    ],
+    "hint": "Si la jauge est pleine, note le nom du test à réussir et les conditions affichées.",
+    "shot": "Montre le rang, les deux nombres de la jauge d’EXP et la crise active. Ajoute le détail du prochain palier si nécessaire."
+  },
+  {
+    "id": "vitalite",
+    "area": "Compte",
+    "title": "Vitalité et prochaine recharge",
+    "path": "F2 → Agenda → Compteur de vitalité",
+    "fields": [
+      "Vitalité actuelle / plafond",
+      "Heure exacte du relevé",
+      "Temps avant le prochain point",
+      "Heure de remplissage si affichée"
+    ],
+    "hint": "Note l’heure du relevé. Après une dépense ou une recharge, actualise le compteur avant de terminer le bilan.",
+    "shot": "Ouvre le détail de la vitalité et cadre le compteur, son plafond et le temps avant le prochain point."
+  },
+  {
+    "id": "courrier",
+    "area": "Compte",
+    "title": "Courrier de récompenses",
+    "path": "I → Courrier → Liste des messages",
+    "fields": [
+      "Cadeaux ou compensations visibles",
+      "Pièces jointes visibles",
+      "Date limite",
+      "État de récupération"
+    ],
+    "hint": "Les cadeaux encore à réclamer restent hors de ton inventaire. La liste suffit si ouvrir un message le marque comme lu.",
+    "shot": "Isole les lignes de récompenses du jeu avec les dates d’expiration et les icônes de pièces jointes. Exclus les messages privés."
+  },
+  {
+    "id": "traces",
+    "area": "Activités",
+    "title": "Exploration de la ville",
+    "path": "F2 → Agenda → Exploration de la ville",
+    "fields": [
+      "Traces du jour / objectif",
+      "Coffres ouverts et disponibles",
+      "Tâches restantes",
+      "Traces par tâche",
+      "Temps avant renouvellement"
+    ],
+    "hint": "Un palier atteint peut encore avoir son coffre à ouvrir. Vérifie les coches sur les coffres.",
+    "shot": "Garde la jauge de Traces, les coffres et le temps restant dans le cadre. Fais défiler les tâches pour montrer chaque ligne."
+  },
+  {
+    "id": "plan",
+    "area": "Activités",
+    "title": "Plan par étapes",
+    "path": "K → Plan par étapes → Phase en cours",
+    "fields": [
+      "Phase",
+      "Objectifs validés / total",
+      "Libellés et compteurs incomplets",
+      "Conditions d’accès",
+      "Récompenses en attente"
+    ],
+    "hint": "Pour un défi, recopie le nom de la salle et sa difficulté. Pour un objectif cumulatif, relève les deux nombres du compteur.",
+    "shot": "Montre le numéro de phase, le total des objectifs et les compteurs de chaque ligne incomplète."
+  },
+  {
+    "id": "evenements",
+    "area": "Activités",
+    "title": "Événements et connexions",
+    "path": "F1 → Événements de la ville → Calendriers et événements actifs",
+    "fields": [
+      "Nom et échéance de chaque événement",
+      "Jour de connexion atteint",
+      "Jours déjà réclamés",
+      "Prochains cadeaux",
+      "Objectifs et prérequis",
+      "Essais déjà terminés"
+    ],
+    "hint": "Pense à la deuxième page de « Deux semaines de déduction » si elle est disponible. Distingue les jours de connexion des cadeaux déjà réclamés.",
+    "shot": "Capture chaque page des calendriers et chaque événement actif avec son nom, son échéance et les récompenses déjà obtenues."
+  },
+  {
+    "id": "mandat",
+    "area": "Activités",
+    "title": "Passe et récompenses de saison",
+    "path": "L → Mandat de recherche de la vérité → Progression et registres",
+    "fields": [
+      "Voies ouvertes",
+      "Niveau et EXP du passe",
+      "Plafond hebdomadaire",
+      "Missions quotidiennes, hebdo et saison",
+      "Récompenses à retirer",
+      "Sélecteur de Mobile au palier 30",
+      "Fin de saison"
+    ],
+    "hint": "Pour un sélecteur de Mobile, vérifie dans le sac si la boîte reste à ouvrir. L’accès au palier ne dit pas quel Mobile tu as choisi.",
+    "shot": "Cadre le niveau, la jauge d’EXP et les voies du passe, puis chaque registre avec ses missions et son échéance."
+  },
+  {
+    "id": "epreuves",
+    "area": "Activités",
+    "title": "Matériaux et coût des épreuves",
+    "path": "F2 → Agenda → Épreuves de détective → Aperçu des récompenses",
+    "fields": [
+      "Épreuve et identité ou élément",
+      "Difficulté maximale ouverte",
+      "Coût par récupération",
+      "Objet et rareté proposés",
+      "Quantité ou plage affichée",
+      "Prérequis de la suite"
+    ],
+    "hint": "Compare Routine quotidienne, Maîtrise de Méthode, Exploration du Potentiel et Remaniement des Outils. Laisse la quantité vide si seule une icône apparaît.",
+    "shot": "Pour chaque épreuve accessible, sélectionne la difficulté visée et cadre son nom, le coût en vitalité et le détail des récompenses."
+  },
+  {
+    "id": "boss",
+    "area": "Activités",
+    "title": "Comptes rendus d’enquête",
+    "path": "F2 → Agenda → Épreuves de détective → Comptes rendus d’enquête",
+    "fields": [
+      "Chances restantes / total",
+      "Boss accessibles",
+      "Difficultés ouvertes",
+      "Matériaux de chaque boss utile",
+      "Vitalité par récompense",
+      "Renouvellement"
+    ],
+    "hint": "Lis le libellé du compteur pour distinguer les chances restantes de celles déjà utilisées. Compare les matériaux aux besoins des Méthodes.",
+    "shot": "Pour chaque boss, cadre le compteur hebdomadaire, la difficulté sélectionnée, le coût et les matériaux proposés."
+  },
+  {
+    "id": "hilbert",
+    "area": "Activités",
+    "title": "Hôtel Hilbert",
+    "path": "Hôtel Hilbert → Accueil → Ailes et récompenses",
+    "fields": [
+      "Mérites hebdomadaires / plafond",
+      "Dernier palier réclamé",
+      "Gloire, adversité, modernité",
+      "Difficultés finies et ouvertes par aile",
+      "Épiphanies sélectionnables",
+      "Progression saisonnière",
+      "Prochaine remise à zéro"
+    ],
+    "hint": "Les mérites hebdomadaires et le niveau d’adhésion évoluent séparément. Si l’Hôtel est inaccessible, reprends la fiche lors de ta prochaine visite.",
+    "shot": "Montre la jauge de mérites et les récompenses, puis capture chaque aile avec ses difficultés terminées ou ouvertes."
+  },
+  {
+    "id": "projets",
+    "area": "Activités",
+    "title": "Expérience de pensée · projets",
+    "path": "Expérience de pensée → Projet en cours → Salles",
+    "fields": [
+      "Dernier projet terminé",
+      "Étoiles par salle",
+      "Chronomètre et seuils",
+      "Ennemis et résistances par côté",
+      "Limites de puissance et bonus",
+      "Équipes affichées",
+      "Temps ou résultats visibles"
+    ],
+    "hint": "Indique séparément le temps limite et le temps réalisé. Si plusieurs groupes sont demandés, garde leurs résultats distincts.",
+    "shot": "Cadre les étoiles de chaque salle. Pour la première salle incomplète, ajoute les conditions, les ennemis et la formation de chaque côté."
+  },
+  {
+    "id": "cycle",
+    "area": "Activités",
+    "title": "Expérience de pensée · cycle",
+    "path": "Expérience de pensée → Cycle en cours",
+    "fields": [
+      "Échéance du cycle",
+      "Étoiles / total",
+      "Récompenses non réclamées",
+      "Première hypothèse incomplète",
+      "Conditions et effets spéciaux",
+      "Deux groupes et contraintes"
+    ],
+    "hint": "Le cycle renouvelable peut porter le nom « Brainstorm ». Compte ses récompenses séparément de celles des projets permanents.",
+    "shot": "Montre le total d’étoiles et l’échéance du cycle, puis les effets et les contraintes de chaque groupe pour la première hypothèse incomplète."
+  },
+  {
+    "id": "primes",
+    "area": "Activités",
+    "title": "Avis de recherche",
+    "path": "Comité des commissions civiques → Avis de recherche ou registre des primes",
+    "fields": [
+      "Avis ouverts et en cours",
+      "Difficulté ou rang",
+      "Objectif et cible",
+      "Délai restant",
+      "Récompenses disponibles"
+    ],
+    "hint": "Vérifie le rang sur l’avis lui-même. Une mission d’événement peut avoir son propre compteur.",
+    "shot": "Cadre la liste des avis et leur statut, puis le détail de chaque prime en cours avec la cible, le rang et le délai."
+  },
+  {
+    "id": "groupes",
+    "area": "Partenaires",
+    "title": "Équipe et collection complète",
+    "path": "T → Partenaires, puis C → Personnages",
+    "fields": [
+      "Quatre places actives",
+      "Autres groupes enregistrés",
+      "Tous les personnages possédés",
+      "Niveaux et raretés",
+      "Élément et identité",
+      "Remplaçants disponibles"
+    ],
+    "hint": "Commence par ton équipe active. Sépare les personnages obtenus, en essai et verrouillés. Sur PC, T ouvre les partenaires et C les personnages.",
+    "shot": "Montre chaque formation enregistrée, puis fais défiler la collection en gardant visibles les portraits, les noms et les niveaux."
+  },
+  {
+    "id": "niveaux",
+    "area": "Partenaires",
+    "title": "Niveau et statistiques",
+    "path": "C → Personnages → Fiche du personnage → Niveau et statistiques",
+    "fields": [
+      "Nom et niveau / plafond",
+      "EXP actuelle / requise",
+      "Percée de potentiel",
+      "ATQ, PV, DÉF",
+      "CRIT, DGT CRIT et charge ultime",
+      "Bonus élémentaire et résonance",
+      "Faiblesse et autres bonus visibles",
+      "Coût du prochain palier"
+    ],
+    "hint": "Conserve les unités et les décimales. Signale les bonus temporaires qui pourraient modifier les valeurs affichées.",
+    "shot": "Pour chaque partenaire, capture sa fiche de niveau, les statistiques détaillées et le coût de la prochaine percée. Garde son nom visible."
+  },
+  {
+    "id": "methodes",
+    "area": "Partenaires",
+    "title": "Méthodes et passifs",
+    "path": "C → Personnages → Méthodes → Détail des nœuds",
+    "fields": [
+      "Basique, compétence, ultime, assaut",
+      "Niveau de chaque méthode",
+      "Passif appris",
+      "Bonus de statistiques ouverts",
+      "Conditions du prochain niveau",
+      "Matériaux et onces demandés"
+    ],
+    "hint": "Distingue les niveaux de base des bonus d’équipement. Pense au passif et aux petits nœuds de statistiques.",
+    "shot": "Pour chaque partenaire, montre l’arbre des Méthodes puis chaque nœud avec son nom, son niveau et le coût de la prochaine amélioration."
+  },
+  {
+    "id": "psyche",
+    "area": "Partenaires",
+    "title": "Psyché et effets conditionnels",
+    "path": "C → Personnages → Psyché",
+    "fields": [
+      "Rang réellement activé",
+      "Nœuds ouverts",
+      "Caractéristiques en réserve",
+      "Bonus actifs",
+      "Condition du prochain trait"
+    ],
+    "hint": "Un bonus décrit sur un nœud verrouillé reste à débloquer. Sépare les effets actifs des traits disponibles en réserve.",
+    "shot": "Pour chaque partenaire, cadre la Psyché complète, le dernier rang activé et le détail du prochain trait."
+  },
+  {
+    "id": "mobile",
+    "area": "Partenaires",
+    "title": "Mobile équipé",
+    "path": "C → Personnages → Mobile → Carte équipée",
+    "fields": [
+      "Nom exact et identité",
+      "Rareté et harmonisation",
+      "Niveau, EXP et plafond",
+      "ATQ, PV et statistique bonus",
+      "Passif et condition de déclenchement",
+      "Coût de la prochaine élévation"
+    ],
+    "hint": "Garde le nom du porteur et celui du Mobile sur le relevé. Vérifie si son identité remplit les conditions du passif.",
+    "shot": "Pour chaque partenaire, cadre la carte portée avec son titre, son niveau et son harmonisation. Ajoute le passif et le coût de la prochaine élévation."
+  },
+  {
+    "id": "outils",
+    "area": "Partenaires",
+    "title": "Outils par emplacement",
+    "path": "C → Personnages → Équipement → Outils",
+    "fields": [
+      "Emplacement et objet",
+      "Ensemble et nombre de pièces",
+      "Rareté et niveau affichés",
+      "Statistique principale",
+      "Sous-statistiques et valeurs",
+      "Bonus d’ensemble actifs"
+    ],
+    "hint": "Note aussi les emplacements vides. Si deux pièces ont le même nom, utilise leur emplacement et leurs valeurs pour les distinguer.",
+    "shot": "Pour chaque partenaire, montre les emplacements et les bonus d’ensemble, puis la fiche de chaque pièce avec toutes ses statistiques."
+  },
+  {
+    "id": "epiphanies",
+    "area": "Partenaires",
+    "title": "Épiphanie et addendas",
+    "path": "C → Personnages → Épiphanie → Perfection et Addenda",
+    "fields": [
+      "Titre et rareté",
+      "Niveau de perfection",
+      "Statistiques et effet",
+      "Addendas actuels et niveaux",
+      "Copies disponibles",
+      "Coût d’un essai"
+    ],
+    "hint": "Distingue les addendas déjà appliqués, les copies en réserve et les objectifs du Plan par étapes.",
+    "shot": "Pour chaque partenaire, capture l’Épiphanie équipée avec son effet, puis les onglets Perfection et Addenda avec les niveaux et les coûts."
+  },
+  {
+    "id": "reacteur",
+    "area": "Partenaires",
+    "title": "Réacteur et catalyseurs",
+    "path": "C → Personnages → Réacteur → Catalyseurs",
+    "fields": [
+      "Limite et puissance utilisée",
+      "Catalyseurs et emplacements libres",
+      "Effets et conditions",
+      "Recettes ou combinaisons visibles",
+      "Ingrédients manquants"
+    ],
+    "hint": "Précise quels effets profitent au porteur ou à ses alliés. Garde les conditions d’activation avec chaque bonus.",
+    "shot": "Pour chaque partenaire équipé, cadre le réacteur, sa puissance utilisée et ses emplacements. Ajoute les effets et les recettes des catalyseurs."
+  },
+  {
+    "id": "reserves",
+    "area": "Inventaire",
+    "title": "Monnaies et réserves d’EXP",
+    "path": "B → Sac → Ressources et consommables",
+    "fields": [
+      "Onces",
+      "Tomes d’EXP par volume",
+      "Marque-pages par rareté",
+      "Stabilisants et quantité rendue",
+      "Consommables temporaires",
+      "Autres devises et soldes"
+    ],
+    "hint": "Fais défiler jusqu’en bas de chaque onglet. Laisse une quantité inconnue vide et réserve le zéro aux absences vérifiées.",
+    "shot": "Cadre les monnaies en haut du sac, puis chaque page de ressources et de consommables avec les quantités et les raretés."
+  },
+  {
+    "id": "materiaux",
+    "area": "Inventaire",
+    "title": "Matériaux et recettes",
+    "path": "B → Sac → Matériaux, puis Échap → Fabrication → Conversion de matériaux",
+    "fields": [
+      "Instincts et grades supérieurs par identité",
+      "Concentrés par élément et rareté",
+      "Matériaux de boss",
+      "Fils de l’intrigue et solutions",
+      "Matériaux excédentaires",
+      "Autres objets par catégorie",
+      "Taux et coûts affichés"
+    ],
+    "hint": "Vérifie la rareté exacte des matériaux. Une même réserve peut servir à plusieurs recettes, compte-la une seule fois.",
+    "shot": "Capture chaque catégorie du sac, puis les recettes utiles avec les ingrédients possédés, les quantités requises et les coûts de conversion."
+  },
+  {
+    "id": "boites",
+    "area": "Inventaire",
+    "title": "Caisses, sélecteurs et cadeaux",
+    "path": "B → Sac → Caisses et objets de choix",
+    "fields": [
+      "Nom et quantité",
+      "Choix ou tirage aléatoire",
+      "Contenu par unité si visible",
+      "Sélecteurs de personnage ou Mobile",
+      "Restrictions et dates limites"
+    ],
+    "hint": "Sépare les sélecteurs des caisses aléatoires. Le contenu potentiel reste hors du stock disponible.",
+    "shot": "Pour chaque type de caisse, cadre son nom, sa quantité, sa description et la liste des choix si elle est visible avant ouverture."
+  },
+  {
+    "id": "stockgear",
+    "area": "Inventaire",
+    "title": "Équipement en réserve",
+    "path": "B → Sac ou collection d’équipement → Mobiles, Outils et Épiphanies",
+    "fields": [
+      "Nom et nombre de copies",
+      "Rareté et niveau de chaque pièce",
+      "Harmonisation ou perfection",
+      "Bonus et statistiques",
+      "Porteur actuel ou libre",
+      "Objets protégés ou favoris"
+    ],
+    "hint": "Deux objets identiques peuvent avoir des niveaux différents. Écarte du total en réserve les pièces déjà portées par tes partenaires.",
+    "shot": "Parcours chaque catégorie et garde les portraits des porteurs visibles. Ajoute les détails de chaque exemplaire disponible en réserve."
+  },
+  {
+    "id": "quetes",
+    "area": "Monde",
+    "title": "Quêtes et gains de réputation",
+    "path": "J → Missions → Détails des quêtes",
+    "fields": [
+      "Chapitre, acte, scène ou épilogue",
+      "Mission suivie",
+      "Demandes personnelles",
+      "Missions annexes et extensions",
+      "EXP de réputation et cristaux par quête",
+      "Blocage et prochaine étape"
+    ],
+    "hint": "Distingue l’EXP de réputation des cristaux. Les hauts faits peuvent confirmer les quêtes terminées qui ont quitté le journal.",
+    "shot": "Montre les quêtes de chaque catégorie et leur statut. Pour les missions restantes, cadre l’objectif, les conditions d’accès et les récompenses."
+  },
+  {
+    "id": "quartiers",
+    "area": "Monde",
+    "title": "Carte et exploration par quartier",
+    "path": "M → Carte → Quartier → Progression d’exploration",
+    "fields": [
+      "Nom du quartier et pourcentage",
+      "Paliers récupérés et suivants",
+      "Balises Cognito",
+      "Coffres, énigmes et incidents",
+      "Colis et nettoyages",
+      "Autres catégories restantes"
+    ],
+    "hint": "Conserve les décimales de la carte. Pour les coffres et les énigmes, relève les décomptes du quartier plutôt que de compter les icônes.",
+    "shot": "Pour chaque quartier accessible, capture son nom, le pourcentage d’exploration, les paliers et la liste complète des compteurs."
+  },
+  {
+    "id": "ville",
+    "area": "Monde",
+    "title": "Affaires urbaines et loisirs",
+    "path": "Échap → Affaires urbaines → Popularité, propriétés et loisirs",
+    "fields": [
+      "Popularité et prochain palier",
+      "Pièces anciennes et actions",
+      "Temps libre restant",
+      "Propriétés, niveaux, revenus et plafonds",
+      "Café, Duel écarlate et autres activités",
+      "Montures et talents accessibles"
+    ],
+    "hint": "La popularité et la réputation ont chacune leur jauge. Pour les commerces, distingue les revenus en attente du solde disponible.",
+    "shot": "Montre la popularité et le temps libre, puis les revenus de chaque propriété et les paliers des activités de loisir."
+  },
+  {
+    "id": "collection",
+    "area": "Monde",
+    "title": "Confiance, collections et hauts faits",
+    "path": "Menu → Connaissances, puis Collections et Hauts faits",
+    "fields": [
+      "Confiance et cadeaux par partenaire",
+      "Récompenses de confiance en attente",
+      "Collections incomplètes",
+      "Hauts faits proches du seuil",
+      "Cristaux récupérables"
+    ],
+    "hint": "Repère les objectifs presque terminés et ceux dont il reste à réclamer les récompenses. Une coche ou une date aide à confirmer un objectif atteint.",
+    "shot": "Capture la confiance et les cadeaux de chaque partenaire, puis les collections et les hauts faits par catégorie avec leurs compteurs."
+  },
+  {
+    "id": "limite",
+    "area": "Révélations",
+    "title": "Personnage limité",
+    "path": "F3 → Révélation → Répertoire limité → Détails et historique",
+    "fields": [
+      "Vedette et échéance serveur",
+      "Balles de jugement",
+      "Cristaux de réacteur",
+      "Garantie restante affichée",
+      "Dernière vedette obtenue",
+      "Tirages depuis cette vedette"
+    ],
+    "hint": "La garantie de la vedette et celle du prochain 5★ peuvent différer. Signale les pages manquantes si l’historique est incomplet.",
+    "shot": "Cadre la vedette, la fin de la bannière, les balles et la garantie. Ajoute les pages d’historique jusqu’au dernier personnage vedette obtenu."
+  },
+  {
+    "id": "monologue",
+    "area": "Révélations",
+    "title": "Mobile limité",
+    "path": "F3 → Révélation → Monologue limité → Détails et historique",
+    "fields": [
+      "Mobile à l’affiche et échéance",
+      "Balles de déduction",
+      "Tirages restants à l’écran",
+      "Dernier Mobile limité obtenu",
+      "Tirages déjà faits depuis",
+      "Historique complet ou partiel"
+    ],
+    "hint": "Relève séparément les tirages déjà faits et les tirages restants. Utilise uniquement l’historique de cette bannière de Mobiles.",
+    "shot": "Cadre le Mobile limité, l’échéance, les balles de déduction et le compteur. Ajoute l’historique jusqu’au dernier Mobile limité obtenu."
+  },
+  {
+    "id": "standard",
+    "area": "Révélations",
+    "title": "Bannières permanentes et débutant",
+    "path": "F3 → Révélation → Débutant, Répertoire standard et Monologue standard",
+    "fields": [
+      "Balles de simulation totales",
+      "Bannière débutant encore visible",
+      "Remise et tirages accessibles",
+      "Compteur de personnages standard",
+      "Compteur de Mobiles standard",
+      "Dernier 5★ de chaque série"
+    ],
+    "hint": "Plusieurs bannières peuvent partager le même stock de balles de simulation. Compte ce stock une seule fois.",
+    "shot": "Pour chaque bannière disponible, montre son nom, ses balles et ses compteurs. Ajoute les pages de chaque historique jusqu’au dernier 5★."
+  },
+  {
+    "id": "boutique",
+    "area": "Révélations",
+    "title": "Boutique et soldes échangeables",
+    "path": "F5 → Boutique → Échanges et offres",
+    "fields": [
+      "Grains et éclats spirituels séparés",
+      "Pierres philosophales",
+      "Coût et stock de chaque balle",
+      "Limites et renouvellements",
+      "Jours restants des offres actives",
+      "Prix local et contenu si utile"
+    ],
+    "hint": "Sépare les devises disponibles des gains à venir. Les aperçus suffisent pour relever les offres sans ouvrir un écran de paiement.",
+    "shot": "Cadre les soldes, les limites et le renouvellement de chaque onglet d’échange. Exclus toute information de facturation ou de paiement."
+  }
+]

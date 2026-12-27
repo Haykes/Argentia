@@ -1,0 +1,64 @@
+{% import 'components.html.twig' as ui %}
+{% import 'artifacts.html.twig' as art %}
+{% set descriptions = {
+  'Compte': 'Réputation, niveau de crise, vitalité et courrier.',
+  'Activités': 'Agenda, événements, boss et défis de la ville.',
+  'Partenaires': 'Équipes, niveaux, compétences et équipements.',
+  'Inventaire': 'Monnaies, matériaux, réserves et coffres.',
+  'Monde': 'Quêtes, quartiers, affaires et hauts faits.',
+  'Révélations': 'Bannières, historique des tirages et boutique.'
+} %}
+<div id="home" data-route="accueil">
+  {{ art.paints() }}
+  <section aria-labelledby="explore-title">
+    <div class="explore-heading">
+      <h2 id="explore-title">Explorer le carnet</h2>
+      <span class="line" aria-hidden="true"></span>
+      <a href="#carnet?rubrique="><span>Voir les </span>{{ screens|length }} fiches{{ ui.icon('arrow-right') }}</a>
+    </div>
+    <div class="districts">
+      {% for area, group in areas %}
+        <a class="district" href="#carnet?rubrique={{ area|url_encode }}" data-explore="{{ area }}">
+          <div class="district-copy">
+            <h3>{{ area }}</h3>
+            <p>{{ descriptions[area] }}</p>
+            <span class="district-link"><span class="tally">{{ group|length }} fiches</span>{{ ui.icon('arrow-right') }}</span>
+          </div>
+          <div class="engraving" aria-hidden="true">
+            <span class="orbit"></span>
+            {{ art.artifact(area) }}
+            <i></i><i></i>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="trail" aria-labelledby="trail-title">
+    <div class="trail-intro">
+      <span class="label" id="trail-count">0 sur 3 fiches validées</span>
+      <h2 id="trail-title">Tes premiers pas</h2>
+    </div>
+    <div class="stamps">
+      {% for id, title in {reputation:'Réputation et crise', groupes:'Équipe active', traces:'Agenda du jour'} %}
+        <button type="button" class="stamp" data-step="{{ id }}">
+          <span class="token" aria-hidden="true">{{ ui.icon(symbols[id]) }}{{ ui.icon('check') }}</span>
+          <span>{{ title }}<small>À faire</small></span>
+        </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="tools-title">
+    <div class="explore-heading">
+      <h2 id="tools-title">Tes outils</h2>
+      <span class="line" aria-hidden="true"></span>
+      <p class="local-note">{{ ui.icon('lock-keyhole') }}Tout reste dans ton navigateur</p>
+    </div>
+    <div class="utilities">
+      <a href="#bilan">{{ ui.icon('chart-column') }}<span><strong>Mon bilan</strong><span id="album-count">Parcours tes captures, relis tes notes et exporte ton bilan en texte ou en PDF.</span></span>{{ ui.icon('chevron-right') }}</a>
+      <button type="button" id="home-print">{{ ui.icon('printer') }}<span><strong>Liste à imprimer</strong><span>Garde le guide des trois écrans sous la main pendant ta partie.</span></span>{{ ui.icon('chevron-right') }}</button>
+      <a href="#sauvegardes">{{ ui.icon('archive') }}<span><strong>Sauvegardes</strong><span>Enregistre une copie de ton carnet ou restaure-la sur un autre appareil.</span></span>{{ ui.icon('chevron-right') }}</a>
+    </div>
+  </section>
+</div>

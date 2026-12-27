@@ -1,0 +1,32 @@
+{# Public list only. The printable recap lives in the separate summary view. #}
+<div class="paper">
+  <article class="sheet-essential sheet">
+    <header><span>Argentia &nbsp; / &nbsp; Silver Palace</span><span>1 / 1</span></header>
+    <h2>Trois captures pour commencer</h2>
+    <p>Une image par écran suffit. Masque ton identifiant et tes messages privés.</p>
+    <section><strong>Réputation et crise</strong><div>Échap → Rang de réputation</div><p>Cadre le niveau, la barre d’EXP et la crise active.</p></section>
+    <section><strong>Équipe active</strong><div>T → Partenaires</div><p>Affiche ton équipe actuelle avec les niveaux de ses membres.</p></section>
+    <section><strong>Agenda du jour</strong><div>F2 → Agenda → Exploration de la ville</div><p>Montre les Traces et les coffres. Garde la vitalité dans le cadre si elle est visible.</p></section>
+    <h3>Pour réunir tes images</h3>
+    <p>Dans Argentia, sélectionne « Importer mes captures ». Tu peux sélectionner les trois fichiers en une seule fois. Retrouve-les ensuite dans « Mon bilan ».</p>
+    <p>Tu n’as aucun champ à remplir. Les images restent dans ton navigateur. La sauvegarde permet de les transférer vers un autre appareil.</p>
+    <h3>Notes personnelles</h3>
+    {% for i in 1..5 %}<div class="blank-line"></div>{% endfor %}
+  </article>
+  <div class="sheet-complete">
+  {% set sheets = [['Compte', 'Inventaire'], ['Activités'], ['Partenaires'], ['Monde', 'Révélations']] %}
+  {% for names in sheets %}
+    <article class="sheet">
+      <header><span>Argentia &nbsp; / &nbsp; Silver Palace</span><span>{{ loop.index }} / {{ sheets|length }}</span></header>
+      <h2>{{ names|join(' et ') }}</h2>
+      <p>Masque tes identifiants. Coche chaque fiche après avoir capturé toutes les pages utiles.</p>
+      {% for name in names %}
+        {% if names|length > 1 %}<h3>{{ name }}</h3>{% endif %}
+        {% for screen in areas[name] %}
+          <section><strong>{{ screen.title }}</strong><div>{{ screen.path }}</div><p>{{ screen.shot }}</p></section>
+        {% endfor %}
+      {% endfor %}
+    </article>
+  {% endfor %}
+  </div>
+</div>

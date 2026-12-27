@@ -1,0 +1,7 @@
+{% macro icon(name, class = '') %}
+  <svg class="icon {{ class }}" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./assets/icons.svg#{{ name }}"/></svg>
+{% endmacro %}
+
+{% macro heading(text) %}
+  <div class="eyebrow"><span aria-hidden="true"></span>{{ text }}<span aria-hidden="true"></span></div>
+{% endmacro %}
